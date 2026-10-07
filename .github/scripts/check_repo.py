@@ -26,6 +26,9 @@ Rule ids:
   maxpat-json     a .maxpat, .maxhelp or .gendsp that is not JSON with a
                   "patcher" dict at its root
   maxpat-version  patcher.appversion.major missing or below 9
+  maxproj-json    a .maxproj that is not a JSON object with a contents.patchers
+                  dict, or whose members are not local files on relative paths
+                  inside the project folder, or that carries a searchpath
   abs-path        a string in a Max file naming a home folder, a mounted
                   volume or a drive letter
   bootpath        a dependency_cache bootpath that does not start with C74:
@@ -77,10 +80,13 @@ PATH_PATTERNS = ("*solution*", "*key*", "*original*")
 # students what the private tooling is called, so it stays out of this file.
 ARTEFACT_DIRS = ("instructor", "solutions", ".planning", ".claude", "test-results")
 ARTEFACT_NAMES = (".env", "context.md", "status.md", "versions.json", "claude.md")
-ARTEFACT_SUFFIXES = (".maxproj",)
+ARTEFACT_SUFFIXES = ()
 ARTEFACT_PREFIXES = ("build/manifest",)
 
 MAX_SUFFIXES = (".maxpat", ".maxhelp", ".gendsp")
+# A Max Project file: public data naming the project's member files. Its own
+# rule keeps every member a local file inside the project folder.
+PROJECT_SUFFIX = ".maxproj"
 MIN_MAX_MAJOR = 9
 # Home folders, mounted volumes and Windows user folders, matched anywhere in a
 # string; a drive letter is matched at the start of one.
@@ -232,8 +238,8 @@ def check_path(path):
         findings.append(("artefact", "path is inside an instructor or tooling folder"))
     elif base in ARTEFACT_NAMES or base.startswith(".env."):
         findings.append(("artefact", f"{parts[-1]} is an instructor or tooling file"))
-    elif base.endswith(ARTEFACT_SUFFIXES):
-        findings.append(("artefact", "Max project files stay private"))
+    elif ARTEFACT_SUFFIXES and base.endswith(ARTEFACT_SUFFIXES):
+        findings.append(("artefact", f"{parts[-1]} is an instructor or tooling file"))
     elif lower.startswith(ARTEFACT_PREFIXES):
         findings.append(("artefact", "build manifests stay private"))
     return findings
@@ -297,6 +303,60 @@ def check_max(text):
     return findings
 
 
+def _member_path_problem(member):
+    """Why ``member`` is not a relative path inside the project folder, or None."""
+    if not isinstance(member, str) or not member:
+        return "is not a path"
+    if member.startswith("/") or member.startswith("~") or DRIVE_RE.match(member):
+        return "is an absolute path"
+    if "\\" in member:
+        return "uses a backslash"
+    if ".." in member.split("/"):
+        return "escapes the project folder"
+    marker = _abs_marker(member)
+    if marker:
+        return f"names an absolute path ({marker})"
+    return None
+
+
+def check_maxproj(text):
+    """maxproj-json findings for a Max Project file.
+
+    The file must be a JSON object whose ``contents`` holds a ``patchers``
+    dict; every member under ``contents`` must be a dict with ``local`` 1 on
+    a relative path inside the project folder (no leading slash, drive letter,
+    home marker or ``..``); ``searchpath`` must be absent or empty, so Max never
+    searches outside the folder students cloned.
+    """
+    rule = "maxproj-json"
+    if text is None:
+        return [(rule, "not UTF-8 text")]
+    try:
+        doc = json.loads(text)
+    except ValueError as exc:
+        return [(rule, f"not JSON: {exc}")]
+    contents = doc.get("contents") if isinstance(doc, dict) else None
+    if not isinstance(contents, dict) or not isinstance(contents.get("patchers"), dict):
+        return [(rule, "no contents.patchers")]
+    findings = []
+    for category in sorted(contents):
+        members = contents[category]
+        if not isinstance(members, dict):
+            findings.append((rule, f"contents.{category} is not an object"))
+            continue
+        for member, entry in members.items():
+            shown = _clip(str(member))
+            problem = _member_path_problem(member)
+            if problem:
+                findings.append((rule, f"member {shown!r} {problem}"))
+            if not isinstance(entry, dict) or entry.get("local") != 1:
+                findings.append((rule, f"member {shown!r} is not local"))
+    searchpath = doc.get("searchpath")
+    if searchpath not in (None, {}):
+        findings.append((rule, "searchpath must be empty"))
+    return findings
+
+
 def scan(path, data):
     """Per-file findings for one blob: a list of (rule, detail) pairs."""
     findings = check_path(path)
@@ -310,6 +370,8 @@ def scan(path, data):
         findings.append(("lfs", "filter=lfs in .gitattributes; this repo never uses Git LFS"))
     if lower.endswith(MAX_SUFFIXES):
         findings += check_max(text)
+    if lower.endswith(PROJECT_SUFFIX):
+        findings += check_maxproj(text)
     if lower.endswith(HTML_SUFFIXES) and text is not None:
         for match in CDN_SCRIPT_RE.finditer(text):
             findings.append(("cdn-script", f"script loaded from {match.group(1)}; vendor it instead"))
@@ -588,6 +650,8 @@ def _self_test_files():
         "artefact": ("instructor/notes.txt", b"private\n"),
         "maxpat-json": ("seed/broken.maxpat", b'{"patcher": {'),
         "maxpat-version": ("seed/old.maxpat", _patch_json(8).encode("utf-8")),
+        "maxproj-json": ("seed/bad.maxproj",
+                         b'{"contents": {"patchers": {"../x.maxpat": {"kind": "patcher", "local": 0}}}}'),
         "abs-path": ("seed/abs.maxpat", _patch_json(9, _box("sfplay~ /Users/x/a.wav")).encode("utf-8")),
         "bootpath": ("seed/boot.maxpat", _patch_json(9, {"dependency_cache": [
             {"name": "x.maxpat", "bootpath": "~/Documents/x", "type": "JSON"}]}).encode("utf-8")),
@@ -612,6 +676,11 @@ def _self_test_files():
         "control/patch.maxpat": _patch_json(9, dict(_box("sfplay~ drums/kick.wav"), dependency_cache=[
             {"name": "x.maxpat", "bootpath": "C74:/packages/x", "type": "JSON"}])).encode("utf-8"),
         "control/index.html": b'<!doctype html><script src="../demos/_shared/vendor/ok.js"></script>\n',
+        "control/demo/demo.maxproj": json.dumps({
+            "name": "demo", "version": 1,
+            "contents": {"patchers": {"patchers/demo.maxpat": {"kind": "patcher", "local": 1, "toplevel": 1}}},
+            "layout": {}, "searchpath": {},
+        }).encode("utf-8"),
         VENDOR_DIR + "ok.js": vendor_ok,
         VENDOR_REGISTER: ("| File | Version | sha256 | Source |\n|---|---|---|---|\n"
                           f"| ok.js | 1.0.0 | {hashlib.sha256(vendor_ok).hexdigest()} | self-test |\n"
