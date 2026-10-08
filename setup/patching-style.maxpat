@@ -106,8 +106,8 @@
                     "patching_rect": [
                         255.0,
                         42.0,
-                        210.0,
-                        34.0
+                        330.0,
+                        20.0
                     ],
                     "text": "loadbang sets the tempo and timbre when the patch opens.",
                     "fontname": "Arial",
@@ -561,12 +561,6 @@
                                     "destination": [
                                         "obj-6",
                                         0
-                                    ],
-                                    "midpoints": [
-                                        37.0,
-                                        206.0,
-                                        83.5,
-                                        206.0
                                     ]
                                 }
                             }
@@ -615,9 +609,9 @@
                     "outlettype": [],
                     "patching_rect": [
                         60.0,
-                        282.0,
-                        210.0,
-                        34.0
+                        268.0,
+                        150.0,
+                        48.0
                     ],
                     "text": "This cord carries a scale step from 0 to 7, not a pitch.",
                     "fontname": "Arial",
@@ -717,8 +711,8 @@
                     "patching_rect": [
                         490.0,
                         226.0,
-                        200.0,
-                        34.0
+                        170.0,
+                        48.0
                     ],
                     "text": "send and receive pairs replace long cords across the patch.",
                     "fontname": "Arial",
@@ -743,7 +737,7 @@
                     ],
                     "patching_rect": [
                         380.0,
-                        265.0,
+                        280.0,
                         51.0,
                         22.0
                     ],
@@ -761,7 +755,7 @@
                     "outlettype": [],
                     "patching_rect": [
                         450.0,
-                        262.0,
+                        277.0,
                         240.0,
                         34.0
                     ],
@@ -788,7 +782,7 @@
                     ],
                     "patching_rect": [
                         430.0,
-                        305.0,
+                        320.0,
                         50.0,
                         22.0
                     ],
@@ -811,7 +805,7 @@
                     "outlettype": [],
                     "patching_rect": [
                         484.0,
-                        307.0,
+                        322.0,
                         40.0,
                         20.0
                     ],
@@ -845,7 +839,7 @@
                     ],
                     "patching_rect": [
                         330.0,
-                        345.0,
+                        355.0,
                         93.0,
                         22.0
                     ],
@@ -898,9 +892,9 @@
                     "outlettype": [],
                     "patching_rect": [
                         260.0,
-                        395.0,
-                        210.0,
-                        34.0
+                        405.0,
+                        340.0,
+                        20.0
                     ],
                     "text": "Sound leaves only through m320.out~, never straight to dac~.",
                     "fontname": "Arial",
@@ -972,12 +966,6 @@
                     "destination": [
                         "obj-23",
                         0
-                    ],
-                    "midpoints": [
-                        376.5,
-                        143.0,
-                        337.0,
-                        143.0
                     ]
                 }
             },
@@ -1044,12 +1032,6 @@
                     "destination": [
                         "obj-15",
                         0
-                    ],
-                    "midpoints": [
-                        73.0,
-                        256.0,
-                        55.0,
-                        256.0
                     ]
                 }
             },
@@ -1062,12 +1044,6 @@
                     "destination": [
                         "obj-19",
                         0
-                    ],
-                    "midpoints": [
-                        433.5,
-                        258.5,
-                        405.5,
-                        258.5
                     ]
                 }
             },
@@ -1080,12 +1056,6 @@
                     "destination": [
                         "obj-21",
                         0
-                    ],
-                    "midpoints": [
-                        424.0,
-                        301.0,
-                        455.0,
-                        301.0
                     ]
                 }
             },
@@ -1101,9 +1071,9 @@
                     ],
                     "midpoints": [
                         387.0,
-                        316.0,
+                        328.5,
                         337.0,
-                        316.0
+                        328.5
                     ]
                 }
             }
