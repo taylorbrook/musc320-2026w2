@@ -150,9 +150,11 @@
                     "maxclass": "newobj",
                     "id": "obj-6",
                     "numinlets": 1,
-                    "numoutlets": 1,
+                    "numoutlets": 3,
                     "outlettype": [
-                        ""
+                        "",
+                        "signal",
+                        "signal"
                     ],
                     "patching_rect": [
                         40.0,
@@ -190,9 +192,11 @@
                     "maxclass": "newobj",
                     "id": "obj-8",
                     "numinlets": 1,
-                    "numoutlets": 1,
+                    "numoutlets": 3,
                     "outlettype": [
-                        ""
+                        "",
+                        "signal",
+                        "signal"
                     ],
                     "patching_rect": [
                         200.0,
@@ -230,9 +234,11 @@
                     "maxclass": "newobj",
                     "id": "obj-10",
                     "numinlets": 1,
-                    "numoutlets": 1,
+                    "numoutlets": 3,
                     "outlettype": [
-                        ""
+                        "",
+                        "signal",
+                        "signal"
                     ],
                     "patching_rect": [
                         360.0,
@@ -270,9 +276,11 @@
                     "maxclass": "newobj",
                     "id": "obj-12",
                     "numinlets": 1,
-                    "numoutlets": 1,
+                    "numoutlets": 3,
                     "outlettype": [
-                        ""
+                        "",
+                        "signal",
+                        "signal"
                     ],
                     "patching_rect": [
                         520.0,
@@ -293,7 +301,7 @@
                     "numoutlets": 0,
                     "outlettype": [],
                     "patching_rect": [
-                        280.0,
+                        40.0,
                         380.0,
                         102.0,
                         22.0
@@ -313,7 +321,7 @@
                         ""
                     ],
                     "patching_rect": [
-                        40.0,
+                        250.0,
                         450.0,
                         220.0,
                         70.0
@@ -560,12 +568,6 @@
                     "destination": [
                         "obj-13",
                         0
-                    ],
-                    "midpoints": [
-                        114.5,
-                        328.0,
-                        331.0,
-                        328.0
                     ]
                 }
             },
@@ -580,10 +582,10 @@
                         0
                     ],
                     "midpoints": [
-                        274.5,
-                        351.0,
-                        331.0,
-                        351.0
+                        207.0,
+                        340.0,
+                        47.0,
+                        340.0
                     ]
                 }
             },
@@ -598,10 +600,10 @@
                         0
                     ],
                     "midpoints": [
-                        434.5,
-                        328.0,
-                        331.0,
-                        328.0
+                        367.0,
+                        350.0,
+                        47.0,
+                        350.0
                     ]
                 }
             },
@@ -616,10 +618,106 @@
                         0
                     ],
                     "midpoints": [
-                        598.0,
-                        328.0,
-                        331.0,
-                        328.0
+                        527.0,
+                        360.0,
+                        47.0,
+                        360.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-6",
+                        1
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-6",
+                        2
+                    ],
+                    "destination": [
+                        "obj-14",
+                        1
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-8",
+                        1
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-8",
+                        2
+                    ],
+                    "destination": [
+                        "obj-14",
+                        1
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-10",
+                        1
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-10",
+                        2
+                    ],
+                    "destination": [
+                        "obj-14",
+                        1
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-12",
+                        1
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-12",
+                        2
+                    ],
+                    "destination": [
+                        "obj-14",
+                        1
                     ]
                 }
             }
