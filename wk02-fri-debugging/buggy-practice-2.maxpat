@@ -707,6 +707,36 @@
             {
                 "patchline": {
                     "source": [
+                        "obj-17",
+                        0
+                    ],
+                    "destination": [
+                        "obj-19",
+                        0
+                    ],
+                    "midpoints": [
+                        167.0,
+                        501.0,
+                        47.0,
+                        501.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-17",
+                        1
+                    ],
+                    "destination": [
+                        "obj-19",
+                        1
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
                         "obj-10",
                         0
                     ],

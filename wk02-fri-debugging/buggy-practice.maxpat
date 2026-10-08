@@ -283,7 +283,7 @@
                     "outlettype": [],
                     "patching_rect": [
                         40.0,
-                        290.0,
+                        300.0,
                         110.0,
                         66.0
                     ],
@@ -588,6 +588,36 @@
                         408.0,
                         167.0,
                         408.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-10",
+                        0
+                    ],
+                    "destination": [
+                        "obj-17",
+                        0
+                    ],
+                    "midpoints": [
+                        167.0,
+                        461.0,
+                        47.0,
+                        461.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-10",
+                        1
+                    ],
+                    "destination": [
+                        "obj-17",
+                        1
                     ]
                 }
             },
