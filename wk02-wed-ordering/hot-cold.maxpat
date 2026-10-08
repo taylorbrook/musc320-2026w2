@@ -12,8 +12,8 @@
         "rect": [
             40.0,
             60.0,
-            1160.0,
-            570.0
+            1180.0,
+            600.0
         ],
         "bglocked": 0,
         "openinpresentation": 0,
@@ -174,7 +174,7 @@
                     "numoutlets": 0,
                     "outlettype": [],
                     "patching_rect": [
-                        40.0,
+                        64.0,
                         280.0,
                         250.0,
                         82.0
@@ -198,7 +198,7 @@
                     "numoutlets": 0,
                     "outlettype": [],
                     "patching_rect": [
-                        40.0,
+                        64.0,
                         372.0,
                         250.0,
                         66.0
@@ -362,7 +362,7 @@
                     "numoutlets": 0,
                     "outlettype": [],
                     "patching_rect": [
-                        320.0,
+                        344.0,
                         280.0,
                         250.0,
                         82.0
@@ -566,7 +566,7 @@
                     "numoutlets": 0,
                     "outlettype": [],
                     "patching_rect": [
-                        600.0,
+                        624.0,
                         310.0,
                         250.0,
                         66.0
@@ -590,7 +590,7 @@
                     "numoutlets": 0,
                     "outlettype": [],
                     "patching_rect": [
-                        600.0,
+                        624.0,
                         386.0,
                         250.0,
                         66.0
@@ -775,7 +775,7 @@
                     "numoutlets": 0,
                     "outlettype": [],
                     "patching_rect": [
-                        880.0,
+                        904.0,
                         310.0,
                         250.0,
                         66.0
@@ -801,8 +801,8 @@
                         ""
                     ],
                     "patching_rect": [
-                        40.0,
-                        470.0,
+                        400.0,
+                        490.0,
                         220.0,
                         70.0
                     ],
@@ -1254,6 +1254,166 @@
                         251.0,
                         1041.0,
                         251.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-6",
+                        0
+                    ],
+                    "destination": [
+                        "obj-37",
+                        0
+                    ],
+                    "midpoints": [
+                        47.0,
+                        462.0,
+                        407.0,
+                        462.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-6",
+                        1
+                    ],
+                    "destination": [
+                        "obj-37",
+                        1
+                    ],
+                    "midpoints": [
+                        126.0,
+                        266.0,
+                        53.0,
+                        266.0,
+                        53.0,
+                        474.0,
+                        613.0,
+                        474.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-15",
+                        0
+                    ],
+                    "destination": [
+                        "obj-37",
+                        0
+                    ],
+                    "midpoints": [
+                        327.0,
+                        462.0,
+                        407.0,
+                        462.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-15",
+                        1
+                    ],
+                    "destination": [
+                        "obj-37",
+                        1
+                    ],
+                    "midpoints": [
+                        406.0,
+                        266.0,
+                        333.0,
+                        266.0,
+                        333.0,
+                        474.0,
+                        613.0,
+                        474.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-22",
+                        0
+                    ],
+                    "destination": [
+                        "obj-37",
+                        0
+                    ],
+                    "midpoints": [
+                        607.0,
+                        462.0,
+                        407.0,
+                        462.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-22",
+                        1
+                    ],
+                    "destination": [
+                        "obj-37",
+                        1
+                    ],
+                    "midpoints": [
+                        686.0,
+                        296.0,
+                        613.0,
+                        296.0,
+                        613.0,
+                        474.0,
+                        613.0,
+                        474.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-33",
+                        0
+                    ],
+                    "destination": [
+                        "obj-37",
+                        0
+                    ],
+                    "midpoints": [
+                        887.0,
+                        462.0,
+                        407.0,
+                        462.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-33",
+                        1
+                    ],
+                    "destination": [
+                        "obj-37",
+                        1
+                    ],
+                    "midpoints": [
+                        966.0,
+                        296.0,
+                        893.0,
+                        296.0,
+                        893.0,
+                        474.0,
+                        613.0,
+                        474.0
                     ]
                 }
             }

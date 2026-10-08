@@ -876,6 +876,30 @@
                         1
                     ]
                 }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-11",
+                        0
+                    ],
+                    "destination": [
+                        "obj-12",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-11",
+                        1
+                    ],
+                    "destination": [
+                        "obj-12",
+                        1
+                    ]
+                }
             }
         ],
         "parameters": {
