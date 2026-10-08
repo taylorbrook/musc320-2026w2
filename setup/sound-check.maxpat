@@ -13,7 +13,7 @@
             80.0,
             80.0,
             680.0,
-            420.0
+            520.0
         ],
         "bglocked": 0,
         "openinpresentation": 1,
@@ -1538,7 +1538,7 @@
                     ],
                     "patching_rect": [
                         30.0,
-                        310.0,
+                        330.0,
                         220.0,
                         70.0
                     ],
@@ -1572,8 +1572,8 @@
                     "numoutlets": 0,
                     "outlettype": [],
                     "patching_rect": [
-                        280.0,
-                        310.0,
+                        30.0,
+                        420.0,
                         310.0,
                         25.0
                     ],
@@ -1604,8 +1604,8 @@
                     "numoutlets": 0,
                     "outlettype": [],
                     "patching_rect": [
-                        280.0,
-                        340.0,
+                        30.0,
+                        450.0,
                         310.0,
                         34.0
                     ],
@@ -1640,7 +1640,7 @@
                         200.0,
                         48.0
                     ],
-                    "text": "The strip sends 1 while this patch plays the bus, so the loop pauses when another patch takes over.",
+                    "text": "The strip sends 1 when audio turns on and 0 when it turns off, so the loop runs only while audio is on.",
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "textcolor": [
@@ -1783,13 +1783,79 @@
                     ],
                     "midpoints": [
                         37.0,
-                        392.0,
-                        15.0,
-                        392.0,
-                        15.0,
-                        45.0,
+                        408.0,
+                        24.0,
+                        408.0,
+                        24.0,
+                        47.0,
                         37.0,
-                        45.0
+                        47.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-12",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-12",
+                        1
+                    ],
+                    "destination": [
+                        "obj-14",
+                        1
+                    ],
+                    "midpoints": [
+                        116.0,
+                        306.0,
+                        243.0,
+                        306.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-13",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ],
+                    "midpoints": [
+                        337.0,
+                        288.0,
+                        37.0,
+                        288.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-13",
+                        1
+                    ],
+                    "destination": [
+                        "obj-14",
+                        1
+                    ],
+                    "midpoints": [
+                        416.0,
+                        306.0,
+                        243.0,
+                        306.0
                     ]
                 }
             }
