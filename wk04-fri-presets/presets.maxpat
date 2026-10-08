@@ -847,14 +847,14 @@
                 "box": {
                     "maxclass": "bpatcher",
                     "id": "obj-37",
-                    "numinlets": 1,
+                    "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [
                         ""
                     ],
                     "patching_rect": [
-                        40.0,
-                        720.0,
+                        600.0,
+                        680.0,
                         220.0,
                         70.0
                     ],
@@ -1411,6 +1411,12 @@
                     "destination": [
                         "obj-16",
                         0
+                    ],
+                    "midpoints": [
+                        457.0,
+                        321.0,
+                        407.0,
+                        321.0
                     ]
                 }
             },
@@ -1567,6 +1573,12 @@
                     "destination": [
                         "obj-29",
                         0
+                    ],
+                    "midpoints": [
+                        147.0,
+                        588.0,
+                        47.0,
+                        588.0
                     ]
                 }
             },
@@ -1681,6 +1693,12 @@
                     "destination": [
                         "obj-19",
                         0
+                    ],
+                    "midpoints": [
+                        450.0,
+                        381.0,
+                        407.0,
+                        381.0
                     ]
                 }
             },
@@ -1811,6 +1829,36 @@
                         614.0,
                         607.0,
                         614.0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-36",
+                        0
+                    ],
+                    "destination": [
+                        "obj-37",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-36",
+                        1
+                    ],
+                    "destination": [
+                        "obj-37",
+                        1
+                    ],
+                    "midpoints": [
+                        686.0,
+                        661.0,
+                        813.0,
+                        661.0
                     ]
                 }
             }
