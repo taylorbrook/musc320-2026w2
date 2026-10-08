@@ -787,6 +787,36 @@
                         388.0
                     ]
                 }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-15",
+                        0
+                    ],
+                    "destination": [
+                        "obj-21",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-15",
+                        1
+                    ],
+                    "destination": [
+                        "obj-21",
+                        1
+                    ],
+                    "midpoints": [
+                        126.0,
+                        441.0,
+                        253.0,
+                        441.0
+                    ]
+                }
             }
         ],
         "dependency_cache": [],
