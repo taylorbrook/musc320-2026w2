@@ -83,7 +83,7 @@
                         116.0,
                         22.0
                     ],
-                    "text": "unpack 0 0",
+                    "text": "unpack 0. 0",
                     "fontname": "Arial",
                     "fontsize": 12.0
                 }

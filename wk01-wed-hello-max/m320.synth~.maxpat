@@ -18,7 +18,7 @@
         "boxes": [
             {
                 "box": {
-                    "comment": "note velocity, a bare note number, timbre <name or 0-5>, dur <ms>",
+                    "comment": "note velocity, a bare note number (fractions allowed), timbre <name or 0-5>, dur <ms>",
                     "id": "obj-1",
                     "index": 0,
                     "maxclass": "inlet",
@@ -47,10 +47,10 @@
                     "patching_rect": [
                         75.0,
                         15.0,
-                        400.0,
+                        500.0,
                         47.0
                     ],
-                    "text": "Send a note and velocity, or just a note number. Send timbre pluck, bell, pad, fmkeys, bass or lead. Send dur and a time in ms to set how long a bare note number lasts.",
+                    "text": "Send a note and velocity, or just a note number (fractions allowed: 60.5 is a quarter-tone up). Send timbre pluck, bell, pad, fmkeys, bass or lead. Send dur and a time in ms to set how long a bare note number lasts.",
                     "textcolor": [
                         0.8,
                         0.8,
@@ -412,7 +412,7 @@
                         88.0,
                         22.0
                     ],
-                    "text": "pack 0 0"
+                    "text": "pack 0. 0"
                 }
             },
             {
