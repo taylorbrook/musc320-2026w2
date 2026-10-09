@@ -57,7 +57,7 @@
                         40.0,
                         40.0,
                         250.0,
-                        50.0
+                        20.0
                     ],
                     "text": "Four chords on a loop. Turn the toggle on.",
                     "fontname": "Arial",
@@ -389,9 +389,9 @@
                     "outlettype": [],
                     "patching_rect": [
                         40.0,
-                        370.0,
-                        110.0,
-                        66.0
+                        347.0,
+                        204.0,
+                        20.0
                     ],
                     "text": "makenote sends the note-off for you.",
                     "fontname": "Arial",
