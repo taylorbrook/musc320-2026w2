@@ -71,8 +71,9 @@ import tempfile
 
 SENTINEL = "INSTRUCTOR" + "-ONLY"
 
-# Files above this size are refused (and never read).
-SIZE_CAP = 25 * 1024 * 1024
+# Files above this size are refused (and never read). 95 MiB: full-length course
+# audio fits, and it stays below GitHub's 100 MiB hard block.
+SIZE_CAP = 95 * 1024 * 1024
 
 PATH_PATTERNS = ("*solution*", "*key*", "*original*")
 
