@@ -1,8 +1,5 @@
 # Messages, UI, lists
 
-Open messages-ui.maxpat first: `messages-ui.maxpat` maps a slider, a dial and a menu onto the course synth and shows the messages each one sends.
-lists.maxpat: `lists.maxpat` plays chords and note lists from message boxes and shows how pack and unpack build and split a list.
+Open drum-machine.maxpat first: Drum Machine plays a 16-step drum pattern and a bass line that you change with messages: open it, turn audio on with the speaker button, switch on the toggle, then click pattern boxes, move the controls and type your own row.
 
 Before you change anything, copy this whole folder into my-work/ and work on the copy.
-
-Keep the m320 files in this folder: the sound check and the course patches use them.
