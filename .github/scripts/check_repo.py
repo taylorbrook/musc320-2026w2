@@ -34,8 +34,11 @@ Rule ids:
   bootpath        a dependency_cache bootpath that does not start with C74:
   lfs             a Git LFS filter in .gitattributes, or an LFS pointer blob
   size            a blob above SIZE_CAP (GitHub hard-blocks at 100 MiB)
-  media-licence   an audio, image or video file not listed in MEDIA.md as
-                  CC0 or self-recorded
+  media-licence   an audio, image or video file that MEDIA.md does not list
+                  under an accepted licence: CC0, self-recorded, used with
+                  permission, or CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA 4.0.
+                  The last five need a Source cell that credits the author.
+                  A NoDerivatives (ND) licence is never accepted
   vendor-hash     a file in demos/_shared/vendor/ missing from VENDOR.md, or
                   whose sha256 differs from its row
   cdn-script      an HTML script loaded from http:, https: or //
@@ -103,7 +106,23 @@ MEDIA_SUFFIXES = (
     ".png", ".jpg", ".jpeg", ".gif", ".mp4", ".mov",
 )
 MEDIA_REGISTER = "MEDIA.md"
+# The Licence cell of a register row, compared in lower case with runs of
+# whitespace collapsed. These two values need no credit.
 MEDIA_LICENCES = ("cc0", "self-recorded")
+# These five are attributed: the row's Source cell must credit the author.
+# The list is exact, so every other value is refused: any NoDerivatives (ND)
+# licence (samples are trimmed and levelled, and ND forbids changes), a
+# Creative Commons value with no version or an older one, and hyphenated
+# spellings such as CC-BY-4.0.
+MEDIA_LICENCES_CREDITED = (
+    "used with permission", "cc by 4.0", "cc by-sa 4.0", "cc by-nc 4.0", "cc by-nc-sa 4.0",
+)
+MEDIA_LICENCE_NAMES = ("CC0, self-recorded, used with permission, CC BY 4.0, CC BY-SA 4.0, "
+                       "CC BY-NC 4.0, CC BY-NC-SA 4.0")
+# A credit is at least this long, at least two words, and not a placeholder.
+MEDIA_CREDIT_MIN_CHARS = 12
+MEDIA_CREDIT_MIN_WORDS = 2
+MEDIA_CREDIT_PLACEHOLDERS = ("-", "n/a", "none", "unknown", "tbd", "todo", "?")
 
 VENDOR_DIR = "demos/_shared/vendor/"
 VENDOR_REGISTER = VENDOR_DIR + "VENDOR.md"
@@ -405,26 +424,56 @@ def is_media(path):
     return path.lower().endswith(MEDIA_SUFFIXES)
 
 
+def is_credit(source):
+    """True when a register row's Source cell credits someone.
+
+    A credit is at least MEDIA_CREDIT_MIN_CHARS characters and
+    MEDIA_CREDIT_MIN_WORDS words long, and is not a placeholder such as a
+    hyphen, n/a or unknown.
+    """
+    source = source.strip()
+    if source.lower() in MEDIA_CREDIT_PLACEHOLDERS:
+        return False
+    return len(source) >= MEDIA_CREDIT_MIN_CHARS and len(source.split()) >= MEDIA_CREDIT_MIN_WORDS
+
+
 def check_media(index, paths):
-    """media-licence findings for ``paths`` against MEDIA.md as staged."""
+    """media-licence findings for ``paths`` against MEDIA.md as staged.
+
+    Each media file needs a register row keyed by its exact path. The Licence
+    cell is compared in lower case with runs of whitespace collapsed. CC0 and
+    self-recorded need nothing more. Used with permission and the four
+    Creative Commons 4.0 licences that allow sharing and adaptation (BY,
+    BY-SA, BY-NC, BY-NC-SA) also need a Source cell that credits the author.
+    Every other value is refused, NoDerivatives licences included.
+    """
     failures = {}
     targets = [p for p in paths if is_media(p)]
     if not targets:
         return failures
-    licences = {}
+    rows = {}
     if MEDIA_REGISTER in index:
         text = _text(index.read(MEDIA_REGISTER)) or ""
         for cells in _table_rows(text, ("File", "Source", "Licence")):
             if len(cells) >= 3:
-                licences[cells[0]] = cells[2]
+                rows[cells[0]] = (cells[1], cells[2])
     for path in targets:
-        licence = licences.get(path)
-        if licence is None:
+        row = rows.get(path)
+        if row is None:
             detail = f"not listed in {MEDIA_REGISTER}" + ("" if MEDIA_REGISTER in index else " (no register)")
-        elif licence.lower() not in MEDIA_LICENCES:
-            detail = f"licence {licence!r} in {MEDIA_REGISTER}; only CC0 or self-recorded"
         else:
-            continue
+            source, licence = row
+            value = " ".join(licence.split()).lower()
+            if value in MEDIA_LICENCES:
+                continue
+            if value not in MEDIA_LICENCES_CREDITED:
+                detail = (f"licence {_clip(licence)!r} in {MEDIA_REGISTER} is not accepted; "
+                          f"use one of: {MEDIA_LICENCE_NAMES}")
+            elif not is_credit(source):
+                detail = (f"licence {_clip(licence)!r} needs a Source cell that credits the author "
+                          f"in {MEDIA_REGISTER}")
+            else:
+                continue
         failures.setdefault(path, []).append(("media-licence", detail))
     return failures
 
@@ -671,9 +720,16 @@ def _self_test_files():
     }
     control = {
         ".gitattributes": b"* text=auto eol=lf\n*.wav binary\n",
+        # Rows for the control media, then for the two extra media violators.
         MEDIA_REGISTER: ("| File | Source | Licence |\n|---|---|---|\n"
-                         "| control/tone.wav | recorded for the course | self-recorded |\n").encode("utf-8"),
+                         "| control/tone.wav | recorded for the course | self-recorded |\n"
+                         "| control/song.wav | field recording by A. Example, sound archive item 1 | CC BY 4.0 |\n"
+                         "| control/air.wav | recorded for the course by a guest ensemble | used with permission |\n"
+                         "| seed5/noderivs.wav | field recording by A. Example, sound archive item 2 | CC BY-ND 4.0 |\n"
+                         "| seed5/uncredited.wav | - | CC BY 4.0 |\n").encode("utf-8"),
         "control/tone.wav": b"RIFF0000WAVE",
+        "control/song.wav": b"RIFF0000WAVE",
+        "control/air.wav": b"RIFF0000WAVE",
         "control/patch.maxpat": _patch_json(9, dict(_box("sfplay~ drums/kick.wav"), dependency_cache=[
             {"name": "x.maxpat", "bootpath": "C74:/packages/x", "type": "JSON"}])).encode("utf-8"),
         "control/index.html": b'<!doctype html><script src="../demos/_shared/vendor/ok.js"></script>\n',
@@ -694,6 +750,20 @@ def _self_test_files():
             "id": "obj-1", "maxclass": "bpatcher", "name": "m320.out~.maxpat"}}]}).encode("utf-8"),
     }
     return seeds, control
+
+
+def _self_test_media_violators():
+    """Two more media-licence violators, as (path, bytes) pairs.
+
+    Both are listed in the control register (see _self_test_files): one under
+    a NoDerivatives licence, one under an attributed licence with a hyphen for
+    its Source. The media-licence seed in _self_test_files covers the unlisted
+    case.
+    """
+    return [
+        ("seed5/noderivs.wav", b"RIFF0000WAVE"),
+        ("seed5/uncredited.wav", b"RIFF0000WAVE"),
+    ]
 
 
 def _hash_blob(data, cwd, env):
@@ -742,6 +812,7 @@ def self_test():
     """Exit code 0 only when every rule fires on its seed, the type-change seed
     is refused, and the control is clean."""
     seeds, control = _self_test_files()
+    media_violators = _self_test_media_violators()
     env = dict(os.environ)
     env["GIT_CONFIG_GLOBAL"] = os.devnull
     env["GIT_CONFIG_NOSYSTEM"] = "1"
@@ -753,6 +824,7 @@ def self_test():
     with tempfile.TemporaryDirectory(prefix="check-repo-self-test-") as tmp:
         files = dict(control)
         files.update({path: data for path, data in seeds.values() if path != unmerged_path})
+        files.update(dict(media_violators))
         for rel, data in files.items():
             full = os.path.join(tmp, *rel.split("/"))
             os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -766,6 +838,9 @@ def self_test():
             for rule, (path, _data) in sorted(seeds.items()):
                 if rule not in {r for r, _d in failures.get(path, [])}:
                     problems.append(f"{name}: rule {rule} did not reject {path}")
+            for path, _data in media_violators:
+                if "media-licence" not in {r for r, _d in failures.get(path, [])}:
+                    problems.append(f"{name}: rule media-licence did not reject {path}")
             for path in sorted(control):
                 for rule, detail in failures.get(path, []):
                     problems.append(f"{name}: control {path} flagged by {rule}: {detail}")
@@ -777,7 +852,8 @@ def self_test():
         print(f"SELF-TEST FAIL: {len(problems)} problem(s); rules not proven: "
               f"{', '.join(missing) or 'none'}.", file=sys.stderr)
         return 1
-    print(f"SELF-TEST PASS: {len(seeds)} violators rejected, type-change seed refused, control clean.")
+    print(f"SELF-TEST PASS: {len(seeds) + len(media_violators)} violators rejected, "
+          "type-change seed refused, control clean.")
     return 0
 
 
