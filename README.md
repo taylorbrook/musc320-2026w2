@@ -8,6 +8,7 @@ Patches, starter code and browser demos for MUSC 320, UBC Winter Term 2 (Jan to 
 - One folder per class meeting, named like its Canvas module, from `wk01-wed-hello-max/` to `wk13-fri-final-lab/`.
 - `troubleshooting/`, `assignments/` and `final/`: starter files, added on their release dates.
 - `demos/`: the browser demos used on Canvas pages.
+- `samples/`: short audio samples for the example patches, indexed in `samples/README.md`.
 - `my-work/`: your own work. Git ignores it.
 
 ## Before every class
@@ -39,4 +40,4 @@ Download it again each week, and keep your own work outside the unzipped folder.
 
 The step-by-step setup is on the Canvas Software Setup page.
 
-Every audio, image or video file here is CC0 or recorded for this course. The list is in `MEDIA.md`.
+Every audio, image or video file here is CC0, self-recorded, used with permission, or under an attributed Creative Commons licence. The list, with credits, is in `MEDIA.md`.
