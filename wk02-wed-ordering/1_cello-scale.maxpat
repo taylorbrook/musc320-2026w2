@@ -259,7 +259,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 120.0, 140.0, 1010.0, 250.0 ],
+                        "rect": [ 120.0, 140.0, 1010.0, 310.0 ],
                         "bglocked": 0,
                         "openinpresentation": 0,
                         "default_fontsize": 12.0,
@@ -440,6 +440,19 @@
                                     "outlettype": [ "", "" ],
                                     "patching_rect": [ 670.0, 150.0, 251.0, 22.0 ],
                                     "text": "buffer~ cello-harm-b4 cello-harm-b4.wav",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-13",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 30.0, 195.0, 640.0, 47.0 ],
+                                    "text": "Each buffer~ loads one cello recording into memory. The first word is its name, which groove~ uses inside p player. The second word is the file, which Max looks for in its search path (Options > File Preferences).",
                                     "fontname": "Arial",
                                     "fontsize": 12.0
                                 }
@@ -890,7 +903,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -1110,6 +1123,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -1135,7 +1187,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -1249,7 +1301,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -1469,6 +1521,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -1494,7 +1585,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -1608,7 +1699,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -1828,6 +1919,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -1853,7 +1983,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -1967,7 +2097,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -2187,6 +2317,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -2212,7 +2381,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -2326,7 +2495,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -2546,6 +2715,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -2571,7 +2779,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -2685,7 +2893,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -2905,6 +3113,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -2930,7 +3177,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -3044,7 +3291,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -3264,6 +3511,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -3289,7 +3575,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -3403,7 +3689,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -3623,6 +3909,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -3648,7 +3973,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -3762,7 +4087,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -3982,6 +4307,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -4007,7 +4371,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -4121,7 +4485,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -4341,6 +4705,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -4366,7 +4769,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -4480,7 +4883,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -4700,6 +5103,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -4725,7 +5167,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -4839,7 +5281,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -5059,6 +5501,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -5084,7 +5565,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -5175,6 +5656,58 @@
                                         "globalpatchername": "",
                                         "tags": ""
                                     }
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-37",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 430.0, 66.0, 420.0, 60.0 ],
+                                    "text": "1. Loudness. A bare note number gets loudness 100: t l b sends 100 into the cold right inlet of pack first, then the note into the hot left inlet. A note and loudness list replaces the 100 with its own loudness.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-38",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 430.0, 215.0, 420.0, 88.0 ],
+                                    "text": "2. Queue. Notes that arrive together would all sound at once, so each one waits its turn. int counts the notes of a burst (0, 1, 2 and so on), * 250 turns the count into a wait in ms, and pipe holds the note for that long. + 1 stores the next count in the cold right inlet of int. delay 20 sets the count back to 0 once no note has arrived for 20 ms.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-39",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 640.0, 440.0, 400.0, 88.0 ],
+                                    "text": "3. Which recording, and how fast. print cello writes the note in the Max Console as it plays. int($f1) % 12 picks one of the twelve recordings: 72 is 0 and 83 is 11. The long expr is the playback speed: 1 for 72 to 83, double for an octave higher, half for an octave lower, and a little more or less for the decimals. / 127. turns the loudness, 0 to 127, into a gain from 0 to 1.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-40",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 330.0, 715.0, 520.0, 60.0 ],
+                                    "text": "4. Voices. pack makes one list of recording, speed and gain, and route passes the speed and gain to the voice for that recording, p c4 to p b4. Double-click a voice to see how it plays. The twelve voices mix into the two *~ 0.5, which halve the level before the outlets.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
                                 }
                             }
                         ],
@@ -6150,7 +6683,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -6370,6 +6903,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -6395,7 +6967,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -6509,7 +7081,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -6729,6 +7301,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -6754,7 +7365,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -6868,7 +7479,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -7088,6 +7699,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -7113,7 +7763,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -7227,7 +7877,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -7447,6 +8097,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -7472,7 +8161,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -7586,7 +8275,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -7806,6 +8495,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -7831,7 +8559,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -7945,7 +8673,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -8165,6 +8893,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -8190,7 +8957,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -8304,7 +9071,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -8524,6 +9291,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -8549,7 +9355,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -8663,7 +9469,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -8883,6 +9689,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -8908,7 +9753,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -9022,7 +9867,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -9242,6 +10087,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -9267,7 +10151,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -9381,7 +10265,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -9601,6 +10485,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -9626,7 +10549,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -9740,7 +10663,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -9960,6 +10883,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -9985,7 +10947,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -10099,7 +11061,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -10319,6 +11281,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -10344,7 +11345,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -10435,6 +11436,58 @@
                                         "globalpatchername": "",
                                         "tags": ""
                                     }
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-37",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 430.0, 66.0, 420.0, 60.0 ],
+                                    "text": "1. Loudness. A bare note number gets loudness 100: t l b sends 100 into the cold right inlet of pack first, then the note into the hot left inlet. A note and loudness list replaces the 100 with its own loudness.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-38",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 430.0, 215.0, 420.0, 88.0 ],
+                                    "text": "2. Queue. Notes that arrive together would all sound at once, so each one waits its turn. int counts the notes of a burst (0, 1, 2 and so on), * 250 turns the count into a wait in ms, and pipe holds the note for that long. + 1 stores the next count in the cold right inlet of int. delay 20 sets the count back to 0 once no note has arrived for 20 ms.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-39",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 640.0, 440.0, 400.0, 88.0 ],
+                                    "text": "3. Which recording, and how fast. print cello writes the note in the Max Console as it plays. int($f1) % 12 picks one of the twelve recordings: 72 is 0 and 83 is 11. The long expr is the playback speed: 1 for 72 to 83, double for an octave higher, half for an octave lower, and a little more or less for the decimals. / 127. turns the loudness, 0 to 127, into a gain from 0 to 1.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-40",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 330.0, 715.0, 520.0, 60.0 ],
+                                    "text": "4. Voices. pack makes one list of recording, speed and gain, and route passes the speed and gain to the voice for that recording, p c4 to p b4. Double-click a voice to see how it plays. The twelve voices mix into the two *~ 0.5, which halve the level before the outlets.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
                                 }
                             }
                         ],
@@ -11488,7 +12541,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -11708,6 +12761,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -11733,7 +12825,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -11847,7 +12939,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -12067,6 +13159,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -12092,7 +13223,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -12206,7 +13337,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -12426,6 +13557,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -12451,7 +13621,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -12565,7 +13735,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -12785,6 +13955,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -12810,7 +14019,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -12924,7 +14133,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -13144,6 +14353,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -13169,7 +14417,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -13283,7 +14531,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -13503,6 +14751,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -13528,7 +14815,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -13642,7 +14929,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -13862,6 +15149,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -13887,7 +15213,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -14001,7 +15327,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -14221,6 +15547,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -14246,7 +15611,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -14360,7 +15725,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -14580,6 +15945,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -14605,7 +16009,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -14719,7 +16123,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -14939,6 +16343,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -14964,7 +16407,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -15078,7 +16521,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -15298,6 +16741,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -15323,7 +16805,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -15437,7 +16919,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -15657,6 +17139,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -15682,7 +17203,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -15773,6 +17294,58 @@
                                         "globalpatchername": "",
                                         "tags": ""
                                     }
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-37",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 430.0, 66.0, 420.0, 60.0 ],
+                                    "text": "1. Loudness. A bare note number gets loudness 100: t l b sends 100 into the cold right inlet of pack first, then the note into the hot left inlet. A note and loudness list replaces the 100 with its own loudness.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-38",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 430.0, 215.0, 420.0, 88.0 ],
+                                    "text": "2. Queue. Notes that arrive together would all sound at once, so each one waits its turn. int counts the notes of a burst (0, 1, 2 and so on), * 250 turns the count into a wait in ms, and pipe holds the note for that long. + 1 stores the next count in the cold right inlet of int. delay 20 sets the count back to 0 once no note has arrived for 20 ms.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-39",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 640.0, 440.0, 400.0, 88.0 ],
+                                    "text": "3. Which recording, and how fast. print cello writes the note in the Max Console as it plays. int($f1) % 12 picks one of the twelve recordings: 72 is 0 and 83 is 11. The long expr is the playback speed: 1 for 72 to 83, double for an octave higher, half for an octave lower, and a little more or less for the decimals. / 127. turns the loudness, 0 to 127, into a gain from 0 to 1.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-40",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 330.0, 715.0, 520.0, 60.0 ],
+                                    "text": "4. Voices. pack makes one list of recording, speed and gain, and route passes the speed and gain to the voice for that recording, p c4 to p b4. Double-click a voice to see how it plays. The twelve voices mix into the two *~ 0.5, which halve the level before the outlets.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
                                 }
                             }
                         ],
@@ -16592,7 +18165,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -16812,6 +18385,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -16837,7 +18449,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -16951,7 +18563,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -17171,6 +18783,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -17196,7 +18847,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -17310,7 +18961,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -17530,6 +19181,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -17555,7 +19245,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -17669,7 +19359,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -17889,6 +19579,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -17914,7 +19643,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -18028,7 +19757,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -18248,6 +19977,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -18273,7 +20041,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -18387,7 +20155,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -18607,6 +20375,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -18632,7 +20439,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -18746,7 +20553,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -18966,6 +20773,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -18991,7 +20837,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -19105,7 +20951,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -19325,6 +21171,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -19350,7 +21235,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -19464,7 +21349,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -19684,6 +21569,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -19709,7 +21633,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -19823,7 +21747,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -20043,6 +21967,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -20068,7 +22031,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -20182,7 +22145,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -20402,6 +22365,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -20427,7 +22429,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -20541,7 +22543,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 120.0, 140.0, 470.0, 440.0 ],
+                                        "rect": [ 120.0, 140.0, 810.0, 440.0 ],
                                         "bglocked": 0,
                                         "openinpresentation": 0,
                                         "default_fontsize": 12.0,
@@ -20761,6 +22763,45 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0
                                                 }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-16",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 66.0, 300.0, 60.0 ],
+                                                    "text": "1. A note arrives as a list: speed, then gain. First 0. 5 fades the old note out in 5 ms, so the restart does not click. pipe holds the new note for 6 ms while that happens.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-17",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 150.0, 300.0, 74.0 ],
+                                                    "text": "2. Then three things happen, from right to left. The envelope starts: up to the gain in 15 ms, hold for 1.4 s, fade out over 0.9 s. sig~ sets the playback speed. 0 sends groove~ back to the start of the recording.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "maxclass": "comment",
+                                                    "id": "obj-18",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "outlettype": [],
+                                                    "patching_rect": [ 470.0, 250.0, 300.0, 74.0 ],
+                                                    "text": "3. groove~ plays the recording from the buffer~ of the same name in p samples. The first *~ shapes it with the envelope from line~. The last two *~ set how much goes left and right: low notes sit on the left, high notes on the right.",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0
+                                                }
                                             }
                                         ],
                                         "lines": [
@@ -20786,7 +22827,7 @@
                                                 "patchline": {
                                                     "source": [ "obj-5", 0 ],
                                                     "destination": [ "obj-12", 0 ],
-                                                    "midpoints": [ 249.5, 135.0, 400.0, 135.0, 400.0, 210.0, 249.5, 210.0 ]
+                                                    "midpoints": [ 249.5, 135.0, 440.0, 135.0, 440.0, 210.0, 249.5, 210.0 ]
                                                 }
                                             },
                                             {
@@ -20877,6 +22918,58 @@
                                         "globalpatchername": "",
                                         "tags": ""
                                     }
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-37",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 430.0, 66.0, 420.0, 60.0 ],
+                                    "text": "1. Loudness. A bare note number gets loudness 100: t l b sends 100 into the cold right inlet of pack first, then the note into the hot left inlet. A note and loudness list replaces the 100 with its own loudness.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-38",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 430.0, 215.0, 420.0, 88.0 ],
+                                    "text": "2. Queue. Notes that arrive together would all sound at once, so each one waits its turn. int counts the notes of a burst (0, 1, 2 and so on), * 250 turns the count into a wait in ms, and pipe holds the note for that long. + 1 stores the next count in the cold right inlet of int. delay 20 sets the count back to 0 once no note has arrived for 20 ms.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-39",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 640.0, 440.0, 400.0, 88.0 ],
+                                    "text": "3. Which recording, and how fast. print cello writes the note in the Max Console as it plays. int($f1) % 12 picks one of the twelve recordings: 72 is 0 and 83 is 11. The long expr is the playback speed: 1 for 72 to 83, double for an octave higher, half for an octave lower, and a little more or less for the decimals. / 127. turns the loudness, 0 to 127, into a gain from 0 to 1.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "id": "obj-40",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "outlettype": [],
+                                    "patching_rect": [ 330.0, 715.0, 520.0, 60.0 ],
+                                    "text": "4. Voices. pack makes one list of recording, speed and gain, and route passes the speed and gain to the voice for that recording, p c4 to p b4. Double-click a voice to see how it plays. The twelve voices mix into the two *~ 0.5, which halve the level before the outlets.",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0
                                 }
                             }
                         ],
