@@ -2,7 +2,7 @@
 
 Short audio samples for the example patches: cello harmonics, a saxophone air sound and everyday sound effects.
 
-Every file is a mono, 16-bit, 48 kHz WAV with its peak at -3 dBFS.
+Every file is a mono, 16-bit, 48 kHz WAV. The saxophone and sound-effect files peak at -3 dBFS. The cello harmonics are quieter: they keep their recorded level, raised by 6 dB.
 
 To load a file in Max, drag it onto a buffer~ or sfplay~ object. You can also send buffer~ a read message, or sfplay~ an open message, and choose the file.
 
