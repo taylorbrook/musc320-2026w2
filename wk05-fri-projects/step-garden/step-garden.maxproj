@@ -1,5 +1,5 @@
 {
-  "name": "projects-demo",
+  "name": "step-garden",
   "version": 1,
   "creationdate": 3790000000,
   "modificationdate": 3790000000,
@@ -15,26 +15,32 @@
   "autolocalize": 0,
   "contents": {
     "patchers": {
-      "patchers/m320.drums~.maxpat": {
+      "pluck-voice.maxpat": {
         "kind": "patcher",
         "local": 1
       },
-      "patchers/m320.out~.maxpat": {
-        "kind": "patcher",
-        "local": 1
-      },
-      "patchers/m320.synth-voice~.maxpat": {
-        "kind": "patcher",
-        "local": 1
-      },
-      "patchers/m320.synth~.maxpat": {
-        "kind": "patcher",
-        "local": 1
-      },
-      "patchers/projects-main.maxpat": {
+      "step-garden.maxpat": {
         "kind": "patcher",
         "local": 1,
         "toplevel": 1
+      }
+    },
+    "code": {
+      "step-gen.js": {
+        "kind": "javascript",
+        "local": 1
+      }
+    },
+    "media": {
+      "clap-1.wav": {
+        "kind": "audiofile",
+        "local": 1
+      }
+    },
+    "data": {
+      "garden-scales.txt": {
+        "kind": "textfile",
+        "local": 1
       }
     }
   },
