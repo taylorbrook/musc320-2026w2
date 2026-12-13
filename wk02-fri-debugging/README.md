@@ -5,5 +5,3 @@ buggy-practice.maxpat: `buggy-practice.maxpat` should play a four-step melody wi
 buggy-practice-2.maxpat: `buggy-practice-2.maxpat` should loop four chords on a pad sound with a bass note under each; find what goes wrong.
 
 Before you change anything, copy this whole folder into my-work/ and work on the copy.
-
-Keep the m320 files in this folder: the sound check and the course patches use them.

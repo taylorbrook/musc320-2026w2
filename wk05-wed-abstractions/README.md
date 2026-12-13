@@ -5,5 +5,3 @@ voice-abstraction.maxpat: `voice-abstraction.maxpat` is one melodic voice: it ta
 abstraction-host.maxpat: `abstraction-host.maxpat` drives four copies of voice-abstraction with different offsets to make a chord machine.
 
 Before you change anything, copy this whole folder into my-work/ and work on the copy.
-
-Keep the m320 files in this folder: the sound check and the course patches use them.
