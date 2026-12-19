@@ -2,7 +2,7 @@
 # Build one release zip from HEAD: musc320-<tag>.zip in the current directory.
 #
 #   bash .github/scripts/build_release.sh setup   -> setup/
-#   bash .github/scripts/build_release.sh wk03    -> every top-level wk03-* folder,
+#   bash .github/scripts/build_release.sh wk03    -> every top-level <N>_wk03-* folder,
 #                                                    plus demos/_shared when one
 #                                                    of them references it
 #
@@ -34,9 +34,10 @@ if [ "$TAG" = "setup" ]; then
   fi
 else
   while IFS= read -r -d '' name; do
-    case "$name" in
-      "$TAG"-*) folders+=("$name") ;;
-    esac
+    # Session folders are <class number>_<slug>, e.g. 5_wk03-wed-midi.
+    if [[ "$name" =~ ^[0-9]+_"$TAG"- ]]; then
+      folders+=("$name")
+    fi
   done < <(git ls-tree -d -z --name-only HEAD)
 fi
 

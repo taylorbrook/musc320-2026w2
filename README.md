@@ -5,7 +5,7 @@ Patches, starter code and browser demos for MUSC 320, UBC Winter Term 2 (Jan to 
 ## What is in here
 
 - `setup/`: the week 1 audio check.
-- One folder per class meeting, named like its Canvas module, from `wk01-wed-hello-max/` to `wk13-fri-final-lab/`.
+- One folder per class meeting, numbered in class order, from `1_wk01-wed-hello-max/` to `25_wk13-fri-final-lab/`.
 - `troubleshooting/`, `assignments/` and `final/`: starter files, added on their release dates.
 - `demos/`: the browser demos used on Canvas pages.
 - `samples/`: short audio samples for the example patches, indexed in `samples/README.md`.

@@ -4,8 +4,8 @@ Every audio, image or video file in this repo is listed here. Each one is CC0, s
 
 | File | Source | Licence |
 |---|---|---|
-| wk01-wed-hello-max/1_pluton-echo/piano-corpus.wav | piano recording made by the course instructor | self-recorded |
-| wk05-fri-projects/step-garden/media/clap-1.wav | sound effect recorded by the course instructor | self-recorded |
+| 1_wk01-wed-hello-max/1_pluton-echo/piano-corpus.wav | piano recording made by the course instructor | self-recorded |
+| 10_wk05-fri-projects/step-garden/media/clap-1.wav | sound effect recorded by the course instructor | self-recorded |
 | samples/cello-harmonics/cello-harm-c4.wav | cello harmonic recorded by the course instructor | self-recorded |
 | samples/cello-harmonics/cello-harm-cs4.wav | cello harmonic recorded by the course instructor | self-recorded |
 | samples/cello-harmonics/cello-harm-d4.wav | cello harmonic recorded by the course instructor | self-recorded |
