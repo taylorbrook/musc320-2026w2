@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 0,
+            "revision": 1,
             "architecture": "x64",
             "modernui": 1
         },
@@ -21,7 +21,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 20.0, 687.0, 417.0, 47.0 ],
-                    "presentation_linecount": 4,
                     "text": "this comment box has red text because I chose that in the inspector - open this using command-i",
                     "textcolor": [ 1.0, 0.0, 0.0, 1.0 ]
                 }
@@ -35,7 +34,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 243.0, 176.0, 248.0, 20.0 ],
-                    "presentation_linecount": 2,
                     "text": "grey cords = data connections"
                 }
             },
@@ -62,7 +60,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 485.5, 498.0, 192.0, 47.0 ],
-                    "presentation_linecount": 3,
                     "text": "message boxes will also display messages sent into their right inlets"
                 }
             },
@@ -74,7 +71,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 485.5, 467.0, 192.0, 22.0 ],
-                    "text": "slice 95 (dark / quiet)"
+                    "text": "slice 53 (dark / medium)"
                 }
             },
             {
@@ -249,7 +246,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 114.0, 242.5, 102.0, 33.0 ],
+                    "patching_rect": [ 114.0, 242.5, 103.0, 33.0 ],
                     "text": "print writes to the Max Console"
                 }
             },
@@ -456,7 +453,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 660.0, 290.0, 88.0, 47.0 ],
+                    "patching_rect": [ 660.0, 290.0, 91.0, 47.0 ],
                     "text": "striped cords = audio / signal connections"
                 }
             },
@@ -550,7 +547,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 1,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -748,7 +745,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1518,7 +1515,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -2198,7 +2195,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -2775,7 +2772,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3130,7 +3127,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3322,7 +3319,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3456,7 +3453,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },

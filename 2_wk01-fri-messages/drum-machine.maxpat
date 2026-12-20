@@ -64,7 +64,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 600.0, 240.0, 110.0, 22.0 ],
-                    "text": "tempo 110."
+                    "text": "tempo 94.894737"
                 }
             },
             {
@@ -226,7 +226,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 595.0, 178.0, 143.0, 47.0 ],
+                    "patching_rect": [ 595.0, 178.0, 145.0, 47.0 ],
                     "text": "$1 stands for the number that arrives, so 112.5 becomes tempo 112.5.",
                     "textcolor": [ 0.0, 0.0, 0.0, 1.0 ]
                 }
@@ -715,6 +715,7 @@
                         },
                         "classnamespace": "box",
                         "rect": [ 134.0, 167.0, 1300.0, 720.0 ],
+                        "visible": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -1062,72 +1063,67 @@
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-19",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 520.0, 62.0, 220.0, 60.0 ],
-                                                    "text": "!/ 15000. divides 15000 by the tempo. The result is the length of one step in ms: 136 at 110 BPM. It sets the speed of the metro.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "text": "!/ 15000. divides 15000 by the tempo. The result is the length of one step in ms: 136 at 110 BPM. It sets the speed of the metro."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-20",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 520.0, 140.0, 220.0, 47.0 ],
-                                                    "text": "Swing delay: step length times swing (0 to 127) times 2/381. Full swing is two thirds of a step.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 520.0, 140.0, 222.0, 47.0 ],
+                                                    "text": "Swing delay: step length times swing (0 to 127) times 2/381. Full swing is two thirds of a step."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-21",
+                                                    "linecount": 6,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 178.0, 196.0, 125.0, 87.0 ],
-                                                    "text": "metro bangs once per step. counter counts 0 to 15 and starts over. Its third inlet sets the next step.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 6
+                                                    "patching_rect": [ 178.0, 196.0, 123.0, 87.0 ],
+                                                    "text": "metro bangs once per step. counter counts 0 to 15 and starts over. Its third inlet sets the next step."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-22",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 400.0, 240.0, 330.0, 33.0 ],
-                                                    "text": "% 4 then == 2 gives 1 on steps 2, 6, 10 and 14 and 0 on the others. * turns that into the swing delay or 0.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "text": "% 4 then == 2 gives 1 on steps 2, 6, 10 and 14 and 0 on the others. * turns that into the swing delay or 0."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
-                                                    "id": "obj-23",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 135.0, 340.0, 165.0, 60.0 ],
-                                                    "text": "pack pairs the step with its delay. pipe holds the step back that long, then sends it on.",
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "id": "obj-23",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 135.0, 340.0, 165.0, 60.0 ],
+                                                    "text": "pack pairs the step with its delay. pipe holds the step back that long, then sends it on."
                                                 }
                                             }
                                         ],
@@ -1823,248 +1819,231 @@
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-43",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 308.0, 96.0, 20.0, 20.0 ],
                                                     "text": "1",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-44",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 104.0, 202.0, 20.0, 20.0 ],
                                                     "text": "2",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-45",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 316.0, 202.0, 20.0, 20.0 ],
                                                     "text": "3",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-46",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 706.0, 101.0, 20.0, 20.0 ],
                                                     "text": "4",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-47",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 144.0, 411.0, 20.0, 20.0 ],
                                                     "text": "5",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-48",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 64.0, 416.0, 20.0, 20.0 ],
                                                     "text": "6",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-49",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 294.0, 596.0, 20.0, 20.0 ],
                                                     "text": "7",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-50",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 136.0, 751.0, 20.0, 20.0 ],
                                                     "text": "8",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-51",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 740.0, 20.0, 290.0, 33.0 ],
-                                                    "text": "KICK: a sine wave whose pitch drops fast, shaped by a volume envelope.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "text": "KICK: a sine wave whose pitch drops fast, shaped by a volume envelope."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-52",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 65.0, 290.0, 60.0 ],
-                                                    "text": "1. zl.len counts the list. 16 numbers are a pattern and leave the gate's left outlet. 2 numbers are tune and decay and leave its right outlet.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 740.0, 65.0, 266.0, 60.0 ],
+                                                    "text": "1. zl.len counts the list. 16 numbers are a pattern and leave the gate's left outlet. 2 numbers are tune and decay and leave its right outlet."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-53",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 133.0, 290.0, 60.0 ],
-                                                    "text": "2. zl.lookup stores the pattern and outputs the value at the current step. A 1 fires the drum (sel 1) and is also sent out for the step report.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 740.0, 133.0, 250.0, 60.0 ],
+                                                    "text": "2. zl.lookup stores the pattern and outputs the value at the current step. A 1 fires the drum (sel 1) and is also sent out for the step report."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-54",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 201.0, 290.0, 47.0 ],
-                                                    "text": "3. Tune in Hz and decay in seconds, each kept in range by clip. * 1000. turns the decay into ms.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 740.0, 201.0, 264.0, 47.0 ],
+                                                    "text": "3. Tune in Hz and decay in seconds, each kept in range by clip. * 1000. turns the decay into ms."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-55",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 740.0, 256.0, 290.0, 47.0 ],
-                                                    "text": "4. Kit settings: attack time in ms, then metal amount (0 or 1). The glitch kit has a very short attack, which clicks.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "text": "4. Kit settings: attack time in ms, then metal amount (0 or 1). The glitch kit has a very short attack, which clicks."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-56",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 311.0, 290.0, 60.0 ],
-                                                    "text": "5. Pitch sweep: line~ falls from 1 to 0 in 30 ms. Squared, times 3, plus 1, times the tune: the pitch starts at 4 times the tune and drops to it.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 740.0, 311.0, 254.0, 60.0 ],
+                                                    "text": "5. Pitch sweep: line~ falls from 1 to 0 in 30 ms. Squared, times 3, plus 1, times the tune: the pitch starts at 4 times the tune and drops to it."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-57",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 379.0, 290.0, 60.0 ],
-                                                    "text": "6. Volume envelope: pack sends 1 2. 0 600. to line~. That means up to 1 in the attack time, then down to 0 in the decay time. *~ squares it for a natural fade.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 740.0, 379.0, 286.0, 60.0 ],
+                                                    "text": "6. Volume envelope: pack sends 1 2. 0 600. to line~. That means up to 1 in the attack time, then down to 0 in the decay time. *~ squares it for a natural fade."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-58",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 740.0, 447.0, 290.0, 60.0 ],
-                                                    "text": "7. Metal kit: a second sine at 1.414 times the pitch multiplies the kick (ring modulation). That adds clangy, bell-like tones. The line~ from the kit fades it in.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "text": "7. Metal kit: a second sine at 1.414 times the pitch multiplies the kick (ring modulation). That adds clangy, bell-like tones. The line~ from the kit fades it in."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
-                                                    "id": "obj-59",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 515.0, 290.0, 47.0 ],
-                                                    "text": "8. cycle~ is the kick's sine wave. It is multiplied by the metal signal, then by the volume envelope.",
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "id": "obj-59",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 740.0, 515.0, 270.0, 47.0 ],
+                                                    "text": "8. cycle~ is the kick's sine wave. It is multiplied by the metal signal, then by the volume envelope."
                                                 }
                                             }
                                         ],
@@ -2936,277 +2915,258 @@
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-44",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 308.0, 96.0, 20.0, 20.0 ],
                                                     "text": "1",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-45",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 104.0, 202.0, 20.0, 20.0 ],
                                                     "text": "2",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-46",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 316.0, 202.0, 20.0, 20.0 ],
                                                     "text": "3",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-47",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 706.0, 101.0, 20.0, 20.0 ],
                                                     "text": "4",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-48",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 64.0, 383.0, 20.0, 20.0 ],
                                                     "text": "5",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-49",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 217.0, 346.0, 20.0, 20.0 ],
                                                     "text": "6",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-50",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 358.0, 381.0, 20.0, 20.0 ],
                                                     "text": "7",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-51",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 473.0, 381.0, 20.0, 20.0 ],
                                                     "text": "8",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-52",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 214.0, 636.0, 20.0, 20.0 ],
                                                     "text": "9",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-53",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 740.0, 20.0, 290.0, 33.0 ],
-                                                    "text": "SNARE: a short sine tone plus filtered noise, each with its own fade.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "text": "SNARE: a short sine tone plus filtered noise, each with its own fade."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-54",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 65.0, 290.0, 60.0 ],
-                                                    "text": "1. zl.len counts the list. 16 numbers are a pattern and leave the gate's left outlet. 2 numbers are tune and decay and leave its right outlet.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 740.0, 65.0, 266.0, 60.0 ],
+                                                    "text": "1. zl.len counts the list. 16 numbers are a pattern and leave the gate's left outlet. 2 numbers are tune and decay and leave its right outlet."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-55",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 133.0, 290.0, 60.0 ],
-                                                    "text": "2. zl.lookup stores the pattern and outputs the value at the current step. A 1 fires the drum (sel 1) and is also sent out for the step report.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 740.0, 133.0, 250.0, 60.0 ],
+                                                    "text": "2. zl.lookup stores the pattern and outputs the value at the current step. A 1 fires the drum (sel 1) and is also sent out for the step report."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-56",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 201.0, 290.0, 47.0 ],
-                                                    "text": "3. Tune in Hz and decay in seconds, each kept in range by clip. * 1000. turns the decay into ms.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 740.0, 201.0, 264.0, 47.0 ],
+                                                    "text": "3. Tune in Hz and decay in seconds, each kept in range by clip. * 1000. turns the decay into ms."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-57",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 740.0, 256.0, 290.0, 33.0 ],
-                                                    "text": "4. Kit settings: attack time in ms, then metal amount (0 or 1).",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "text": "4. Kit settings: attack time in ms, then metal amount (0 or 1)."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-58",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 740.0, 297.0, 290.0, 60.0 ],
-                                                    "text": "5. Envelope: line~ goes up to 1 in the attack time and down to 0 in the decay time. One *~ squares it for the noise. A second *~ squares it again, so the tone fades faster.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "text": "5. Envelope: line~ goes up to 1 in the attack time and down to 0 in the decay time. One *~ squares it for the noise. A second *~ squares it again, so the tone fades faster."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-59",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 365.0, 290.0, 33.0 ],
-                                                    "text": "6. Tone: cycle~ plays a sine at the tune frequency.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "patching_rect": [ 740.0, 365.0, 272.0, 33.0 ],
+                                                    "text": "6. Tone: cycle~ plays a sine at the tune frequency."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-60",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 406.0, 290.0, 47.0 ],
-                                                    "text": "7. Noise: noise~ through svf~, a filter. Its third outlet is band-pass: it keeps a band around 2500 Hz.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 740.0, 406.0, 280.0, 47.0 ],
+                                                    "text": "7. Noise: noise~ through svf~, a filter. Its third outlet is band-pass: it keeps a band around 2500 Hz."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-61",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 740.0, 461.0, 290.0, 47.0 ],
-                                                    "text": "8. Metal kit: a sine at 2.31 times the tune multiplies the whole snare (ring modulation) for a clangy sound.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "text": "8. Metal kit: a sine at 2.31 times the tune multiplies the whole snare (ring modulation) for a clangy sound."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
-                                                    "id": "obj-62",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 740.0, 516.0, 290.0, 47.0 ],
-                                                    "text": "9. Tone and noise are added, multiplied by the metal signal, and clip~ keeps the result between -1 and 1.",
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "id": "obj-62",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 740.0, 516.0, 284.0, 47.0 ],
+                                                    "text": "9. Tone and noise are added, multiplied by the metal signal, and clip~ keeps the result between -1 and 1."
                                                 }
                                             }
                                         ],
@@ -3605,7 +3565,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 100.0, 100.0, 1234.0, 780.0 ],
+                                        "rect": [ 99.0, 100.0, 1234.0, 780.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -4151,276 +4111,257 @@
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-50",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 308.0, 96.0, 20.0, 20.0 ],
                                                     "text": "1",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-51",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 104.0, 202.0, 20.0, 20.0 ],
                                                     "text": "2",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-52",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 316.0, 202.0, 20.0, 20.0 ],
                                                     "text": "3",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-53",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 706.0, 101.0, 20.0, 20.0 ],
                                                     "text": "4",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-54",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 93.0, 346.0, 20.0, 20.0 ],
                                                     "text": "5",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-55",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 567.0, 411.0, 20.0, 20.0 ],
                                                     "text": "6",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-56",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 134.0, 593.0, 20.0, 20.0 ],
                                                     "text": "7",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-57",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 845.0, 381.0, 20.0, 20.0 ],
                                                     "text": "8",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-58",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 94.0, 676.0, 20.0, 20.0 ],
                                                     "text": "9",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-59",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 920.0, 20.0, 290.0, 47.0 ],
-                                                    "text": "HAT: bright noise through a high-pass filter. The metal kit swaps the noise for six clashing square waves.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "text": "HAT: bright noise through a high-pass filter. The metal kit swaps the noise for six clashing square waves."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-60",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 920.0, 79.0, 290.0, 60.0 ],
-                                                    "text": "1. zl.len counts the list. 16 numbers are a pattern and leave the gate's left outlet. 2 numbers are tune and decay and leave its right outlet.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 920.0, 79.0, 266.0, 60.0 ],
+                                                    "text": "1. zl.len counts the list. 16 numbers are a pattern and leave the gate's left outlet. 2 numbers are tune and decay and leave its right outlet."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-61",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 920.0, 147.0, 290.0, 60.0 ],
-                                                    "text": "2. zl.lookup stores the pattern and outputs the value at the current step. A 1 fires the drum (sel 1) and is also sent out for the step report.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 920.0, 147.0, 250.0, 60.0 ],
+                                                    "text": "2. zl.lookup stores the pattern and outputs the value at the current step. A 1 fires the drum (sel 1) and is also sent out for the step report."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-62",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 920.0, 215.0, 290.0, 47.0 ],
-                                                    "text": "3. Tune in Hz and decay in seconds, each kept in range by clip. * 1000. turns the decay into ms.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 920.0, 215.0, 264.0, 47.0 ],
+                                                    "text": "3. Tune in Hz and decay in seconds, each kept in range by clip. * 1000. turns the decay into ms."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-63",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 920.0, 270.0, 290.0, 60.0 ],
-                                                    "text": "4. Kit settings: attack time in ms, then metal amount (0 or 1). !-~ 1. makes 1 minus that amount, so the noise fades out as the squares fade in.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 920.0, 270.0, 278.0, 60.0 ],
+                                                    "text": "4. Kit settings: attack time in ms, then metal amount (0 or 1). !-~ 1. makes 1 minus that amount, so the noise fades out as the squares fade in."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-64",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 920.0, 338.0, 290.0, 20.0 ],
-                                                    "text": "5. noise~ is the hat's normal sound source.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0
+                                                    "text": "5. noise~ is the hat's normal sound source."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-65",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 920.0, 366.0, 290.0, 60.0 ],
-                                                    "text": "6. Metal kit: six rect~ square waves at fixed fractions of the tune, added together. Their pitches clash on purpose, which sounds metallic.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 920.0, 366.0, 266.0, 60.0 ],
+                                                    "text": "6. Metal kit: six rect~ square waves at fixed fractions of the tune, added together. Their pitches clash on purpose, which sounds metallic."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-66",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 920.0, 434.0, 290.0, 47.0 ],
-                                                    "text": "7. svf~ is a filter. Its second outlet is high-pass: it keeps only what is above the tune frequency.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 920.0, 434.0, 256.0, 47.0 ],
+                                                    "text": "7. svf~ is a filter. Its second outlet is high-pass: it keeps only what is above the tune frequency."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-67",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 920.0, 489.0, 290.0, 47.0 ],
-                                                    "text": "8. Envelope: up to 1 in the attack time, down to 0 in the decay time, then squared. It shapes the volume of each hit.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "text": "8. Envelope: up to 1 in the attack time, down to 0 in the decay time, then squared. It shapes the volume of each hit."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
-                                                    "id": "obj-68",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 920.0, 544.0, 290.0, 33.0 ],
-                                                    "text": "9. Filtered sound times envelope. clip~ keeps it between -1 and 1.",
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "id": "obj-68",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 920.0, 544.0, 290.0, 33.0 ],
+                                                    "text": "9. Filtered sound times envelope. clip~ keeps it between -1 and 1."
                                                 }
                                             }
                                         ],
@@ -4889,6 +4830,7 @@
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 100.0, 100.0, 1349.0, 810.0 ],
+                                        "visible": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -5412,276 +5354,257 @@
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-48",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 308.0, 96.0, 20.0, 20.0 ],
                                                     "text": "1",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-49",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 104.0, 202.0, 20.0, 20.0 ],
                                                     "text": "2",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-50",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 316.0, 202.0, 20.0, 20.0 ],
                                                     "text": "3",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-51",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 706.0, 101.0, 20.0, 20.0 ],
                                                     "text": "4",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-52",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 75.0, 346.0, 20.0, 20.0 ],
                                                     "text": "5",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-53",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 404.0, 411.0, 20.0, 20.0 ],
                                                     "text": "6",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-54",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 134.0, 601.0, 20.0, 20.0 ],
                                                     "text": "7",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-55",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 845.0, 381.0, 20.0, 20.0 ],
                                                     "text": "8",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-56",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 94.0, 711.0, 20.0, 20.0 ],
                                                     "text": "9",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-57",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 1035.0, 20.0, 290.0, 33.0 ],
-                                                    "text": "CLAP: filtered noise with three quick bursts, like several hands landing slightly apart.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "text": "CLAP: filtered noise with three quick bursts, like several hands landing slightly apart."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-58",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1035.0, 65.0, 290.0, 60.0 ],
-                                                    "text": "1. zl.len counts the list. 16 numbers are a pattern and leave the gate's left outlet. 2 numbers are tune and decay and leave its right outlet.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 1035.0, 65.0, 266.0, 60.0 ],
+                                                    "text": "1. zl.len counts the list. 16 numbers are a pattern and leave the gate's left outlet. 2 numbers are tune and decay and leave its right outlet."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-59",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1035.0, 133.0, 290.0, 60.0 ],
-                                                    "text": "2. zl.lookup stores the pattern and outputs the value at the current step. A 1 fires the drum (sel 1) and is also sent out for the step report.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 1035.0, 133.0, 250.0, 60.0 ],
+                                                    "text": "2. zl.lookup stores the pattern and outputs the value at the current step. A 1 fires the drum (sel 1) and is also sent out for the step report."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-60",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1035.0, 201.0, 290.0, 47.0 ],
-                                                    "text": "3. Tune in Hz and decay in seconds, each kept in range by clip. * 1000. turns the decay into ms.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 1035.0, 201.0, 264.0, 47.0 ],
+                                                    "text": "3. Tune in Hz and decay in seconds, each kept in range by clip. * 1000. turns the decay into ms."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-61",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1035.0, 256.0, 290.0, 60.0 ],
-                                                    "text": "4. Kit settings: attack time in ms, then metal amount (0 or 1). !-~ 1. makes 1 minus that amount, so the noise fades out as the squares fade in.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 1035.0, 256.0, 278.0, 60.0 ],
+                                                    "text": "4. Kit settings: attack time in ms, then metal amount (0 or 1). !-~ 1. makes 1 minus that amount, so the noise fades out as the squares fade in."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-62",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 1035.0, 324.0, 290.0, 20.0 ],
-                                                    "text": "5. noise~ is the clap's normal sound source.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0
+                                                    "text": "5. noise~ is the clap's normal sound source."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-63",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 1035.0, 352.0, 290.0, 33.0 ],
-                                                    "text": "6. Metal kit: four rect~ square waves at fixed multiples of the tune replace the noise.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "text": "6. Metal kit: four rect~ square waves at fixed multiples of the tune replace the noise."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-64",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1035.0, 393.0, 290.0, 47.0 ],
-                                                    "text": "7. svf~ is a filter. Its third outlet is band-pass: it keeps a band around the tune frequency.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 1035.0, 393.0, 244.0, 47.0 ],
+                                                    "text": "7. svf~ is a filter. Its third outlet is band-pass: it keeps a band around the tune frequency."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-65",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1035.0, 448.0, 290.0, 60.0 ],
-                                                    "text": "8. Envelope: the long pack makes line~ rise to 1 three times, dipping to 0.1 in between, then fall to 0 over the decay time. That is the flutter of a clap.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 1035.0, 448.0, 273.0, 47.0 ],
+                                                    "text": "8. Envelope: the long pack makes line~ rise to 1 three times, dipping to 0.1 in between, then fall to 0 over the decay time. That is the flutter of a clap."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
-                                                    "id": "obj-66",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1035.0, 516.0, 290.0, 33.0 ],
-                                                    "text": "9. Filtered sound times envelope. clip~ keeps it between -1 and 1.",
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "id": "obj-66",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 1035.0, 516.0, 290.0, 33.0 ],
+                                                    "text": "9. Filtered sound times envelope. clip~ keeps it between -1 and 1."
                                                 }
                                             }
                                         ],
@@ -5689,42 +5612,49 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-8", 0 ],
+                                                    "midpoints": [ 29.5, 51.0, 29.5, 51.0 ],
                                                     "source": [ "obj-1", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-11", 0 ],
+                                                    "midpoints": [ 90.5, 333.0, 126.0, 333.0, 126.0, 585.0, 209.5, 585.0 ],
                                                     "source": [ "obj-10", 1 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-12", 0 ],
+                                                    "midpoints": [ 29.5, 294.0, 29.5, 294.0 ],
                                                     "source": [ "obj-10", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-40", 0 ],
+                                                    "midpoints": [ 29.5, 330.0, 786.0, 330.0, 786.0, 342.0, 809.5, 342.0 ],
                                                     "source": [ "obj-12", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-14", 0 ],
+                                                    "midpoints": [ 349.5, 225.0, 349.5, 225.0 ],
                                                     "source": [ "obj-13", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-15", 0 ],
+                                                    "midpoints": [ 430.5, 231.0, 449.5, 231.0 ],
                                                     "source": [ "obj-13", 1 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-27", 0 ],
+                                                    "midpoints": [ 349.5, 330.0, 149.5, 330.0 ],
                                                     "order": 0,
                                                     "source": [ "obj-14", 0 ]
                                                 }
@@ -5732,6 +5662,7 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-39", 1 ],
+                                                    "midpoints": [ 349.5, 330.0, 105.0, 330.0, 105.0, 585.0, 75.0, 585.0 ],
                                                     "order": 1,
                                                     "source": [ "obj-14", 0 ]
                                                 }
@@ -5739,78 +5670,91 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-16", 0 ],
+                                                    "midpoints": [ 449.5, 258.0, 449.5, 258.0 ],
                                                     "source": [ "obj-15", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-40", 11 ],
+                                                    "midpoints": [ 449.5, 303.0, 786.0, 303.0, 786.0, 297.0, 1002.5, 297.0 ],
                                                     "source": [ "obj-16", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-18", 0 ],
+                                                    "midpoints": [ 529.5, 90.0, 529.5, 90.0 ],
                                                     "source": [ "obj-17", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-19", 0 ],
+                                                    "midpoints": [ 556.5, 90.0, 594.0, 90.0, 594.0, 96.0, 599.5, 96.0 ],
                                                     "source": [ "obj-17", 1 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-20", 0 ],
+                                                    "midpoints": [ 583.5, 90.0, 645.0, 90.0, 645.0, 96.0, 669.5, 96.0 ],
                                                     "source": [ "obj-17", 2 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-21", 0 ],
+                                                    "midpoints": [ 529.5, 123.0, 529.5, 123.0 ],
                                                     "source": [ "obj-18", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-21", 0 ],
+                                                    "midpoints": [ 599.5, 123.0, 531.0, 123.0, 531.0, 135.0, 529.5, 135.0 ],
                                                     "source": [ "obj-19", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-4", 0 ],
+                                                    "midpoints": [ 209.5, 51.0, 209.5, 51.0 ],
                                                     "source": [ "obj-2", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-21", 0 ],
+                                                    "midpoints": [ 669.5, 123.0, 531.0, 123.0, 531.0, 135.0, 529.5, 135.0 ],
                                                     "source": [ "obj-20", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-22", 0 ],
+                                                    "midpoints": [ 660.5, 165.0, 651.0, 165.0, 651.0, 177.0, 649.5, 177.0 ],
                                                     "source": [ "obj-21", 1 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-41", 0 ],
+                                                    "midpoints": [ 529.5, 297.0, 809.5, 297.0 ],
                                                     "source": [ "obj-21", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-23", 0 ],
+                                                    "midpoints": [ 649.5, 204.0, 649.5, 204.0 ],
                                                     "source": [ "obj-22", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-24", 0 ],
+                                                    "midpoints": [ 649.5, 234.0, 649.5, 234.0 ],
                                                     "order": 0,
                                                     "source": [ "obj-23", 0 ]
                                                 }
@@ -5818,6 +5762,7 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-38", 1 ],
+                                                    "midpoints": [ 649.5, 234.0, 525.0, 234.0, 525.0, 534.0, 171.0, 534.0, 171.0, 531.0, 160.5, 531.0 ],
                                                     "order": 1,
                                                     "source": [ "obj-23", 0 ]
                                                 }
@@ -5825,162 +5770,189 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-26", 1 ],
+                                                    "midpoints": [ 649.5, 330.0, 105.0, 330.0, 105.0, 378.0, 51.0, 378.0, 51.0, 375.0, 40.5, 375.0 ],
                                                     "source": [ "obj-24", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-26", 0 ],
+                                                    "midpoints": [ 29.5, 369.0, 29.5, 369.0 ],
                                                     "source": [ "obj-25", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-39", 0 ],
+                                                    "midpoints": [ 29.5, 405.0, 29.5, 405.0 ],
                                                     "source": [ "obj-26", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-29", 0 ],
+                                                    "midpoints": [ 149.5, 369.0, 149.5, 369.0 ],
                                                     "source": [ "obj-27", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-31", 0 ],
+                                                    "midpoints": [ 196.5, 369.0, 219.5, 369.0 ],
                                                     "source": [ "obj-27", 1 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-33", 0 ],
+                                                    "midpoints": [ 243.5, 369.0, 289.5, 369.0 ],
                                                     "source": [ "obj-27", 2 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-35", 0 ],
+                                                    "midpoints": [ 290.5, 369.0, 359.5, 369.0 ],
                                                     "source": [ "obj-27", 3 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-37", 0 ],
+                                                    "midpoints": [ 149.5, 489.0, 149.5, 489.0 ],
                                                     "source": [ "obj-28", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-30", 0 ],
+                                                    "midpoints": [ 149.5, 399.0, 149.5, 399.0 ],
                                                     "source": [ "obj-29", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-17", 0 ],
+                                                    "midpoints": [ 529.5, 51.0, 529.5, 51.0 ],
                                                     "source": [ "obj-3", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-28", 0 ],
+                                                    "midpoints": [ 149.5, 435.0, 149.5, 435.0 ],
                                                     "source": [ "obj-30", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-32", 0 ],
+                                                    "midpoints": [ 219.5, 399.0, 219.5, 399.0 ],
                                                     "source": [ "obj-31", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-28", 0 ],
+                                                    "midpoints": [ 219.5, 450.0, 149.5, 450.0 ],
                                                     "source": [ "obj-32", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-34", 0 ],
+                                                    "midpoints": [ 289.5, 399.0, 289.5, 399.0 ],
                                                     "source": [ "obj-33", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-28", 0 ],
+                                                    "midpoints": [ 289.5, 450.0, 149.5, 450.0 ],
                                                     "source": [ "obj-34", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-36", 0 ],
+                                                    "midpoints": [ 359.5, 399.0, 359.5, 399.0 ],
                                                     "source": [ "obj-35", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-28", 0 ],
+                                                    "midpoints": [ 359.5, 450.0, 149.5, 450.0 ],
                                                     "source": [ "obj-36", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-38", 0 ],
+                                                    "midpoints": [ 149.5, 525.0, 149.5, 525.0 ],
                                                     "source": [ "obj-37", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-39", 0 ],
+                                                    "midpoints": [ 149.5, 585.0, 29.5, 585.0 ],
                                                     "source": [ "obj-38", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-44", 0 ],
+                                                    "midpoints": [ 90.16666666666666, 636.0, 29.5, 636.0 ],
                                                     "source": [ "obj-39", 2 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-5", 0 ],
+                                                    "midpoints": [ 270.5, 90.0, 269.5, 90.0 ],
                                                     "source": [ "obj-4", 1 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-7", 1 ],
+                                                    "midpoints": [ 209.5, 147.0, 270.5, 147.0 ],
                                                     "source": [ "obj-4", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-42", 0 ],
+                                                    "midpoints": [ 809.5, 369.0, 809.5, 369.0 ],
                                                     "source": [ "obj-40", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-40", 9 ],
+                                                    "midpoints": [ 880.5, 342.0, 967.4090909090909, 342.0 ],
                                                     "source": [ "obj-41", 2 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-40", 5 ],
+                                                    "midpoints": [ 845.0, 339.0, 897.2272727272727, 339.0 ],
                                                     "source": [ "obj-41", 1 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-40", 1 ],
+                                                    "midpoints": [ 809.5, 339.0, 827.0454545454545, 339.0 ],
                                                     "source": [ "obj-41", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-43", 1 ],
+                                                    "midpoints": [ 809.5, 411.0, 820.5, 411.0 ],
                                                     "order": 0,
                                                     "source": [ "obj-42", 0 ]
                                                 }
@@ -5988,6 +5960,7 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-43", 0 ],
+                                                    "midpoints": [ 809.5, 405.0, 809.5, 405.0 ],
                                                     "order": 1,
                                                     "source": [ "obj-42", 0 ]
                                                 }
@@ -5995,60 +5968,70 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-45", 1 ],
+                                                    "midpoints": [ 809.5, 672.0, 40.5, 672.0 ],
                                                     "source": [ "obj-43", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-45", 0 ],
+                                                    "midpoints": [ 29.5, 663.0, 29.5, 663.0 ],
                                                     "source": [ "obj-44", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-46", 0 ],
+                                                    "midpoints": [ 29.5, 699.0, 29.5, 699.0 ],
                                                     "source": [ "obj-45", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-47", 0 ],
+                                                    "midpoints": [ 29.5, 735.0, 29.5, 735.0 ],
                                                     "source": [ "obj-46", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-6", 0 ],
+                                                    "midpoints": [ 269.5, 120.0, 269.5, 120.0 ],
                                                     "source": [ "obj-5", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-7", 0 ],
+                                                    "midpoints": [ 269.5, 150.0, 210.0, 150.0, 210.0, 156.0, 209.5, 156.0 ],
                                                     "source": [ "obj-6", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-13", 0 ],
+                                                    "midpoints": [ 270.5, 183.0, 349.5, 183.0 ],
                                                     "source": [ "obj-7", 1 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-8", 1 ],
+                                                    "midpoints": [ 209.5, 183.0, 90.5, 183.0 ],
                                                     "source": [ "obj-7", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-9", 0 ],
+                                                    "midpoints": [ 29.5, 225.0, 29.5, 225.0 ],
                                                     "source": [ "obj-8", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-10", 0 ],
+                                                    "midpoints": [ 29.5, 258.0, 29.5, 258.0 ],
                                                     "source": [ "obj-9", 0 ]
                                                 }
                                             }
@@ -6578,248 +6561,231 @@
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-46",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 309.0, 126.0, 20.0, 20.0 ],
                                                     "text": "1",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-47",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 131.0, 271.0, 20.0, 20.0 ],
                                                     "text": "2",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-48",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 255.0, 411.0, 20.0, 20.0 ],
                                                     "text": "3",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-49",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 693.0, 101.0, 20.0, 20.0 ],
                                                     "text": "4",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-50",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 757.0, 476.0, 20.0, 20.0 ],
                                                     "text": "5",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-51",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 234.0, 561.0, 20.0, 20.0 ],
                                                     "text": "6",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-52",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 905.0, 341.0, 20.0, 20.0 ],
                                                     "text": "7",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-53",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 194.0, 636.0, 20.0, 20.0 ],
                                                     "text": "8",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-54",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1012.0, 20.0, 290.0, 47.0 ],
-                                                    "text": "BASS: a sawtooth or square wave through a low-pass filter that closes after each note starts.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 1012.0, 20.0, 260.0, 47.0 ],
+                                                    "text": "BASS: a sawtooth or square wave through a low-pass filter that closes after each note starts."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-55",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1012.0, 79.0, 290.0, 47.0 ],
-                                                    "text": "1. The bass list must have 16 numbers: == 16 opens the gate. zl.lookup outputs the pitch for the current step.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 1012.0, 79.0, 291.0, 47.0 ],
+                                                    "text": "1. The bass list must have 16 numbers: == 16 opens the gate. zl.lookup outputs the pitch for the current step."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-56",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1012.0, 134.0, 290.0, 47.0 ],
-                                                    "text": "2. sel 0: a 0 is a rest and nothing happens. Any other pitch is kept between 24 and 60. mtof converts the MIDI note to a frequency in Hz.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 1012.0, 134.0, 292.0, 47.0 ],
+                                                    "text": "2. sel 0: a 0 is a rest and nothing happens. Any other pitch is kept between 24 and 60. mtof converts the MIDI note to a frequency in Hz."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-57",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 1012.0, 189.0, 290.0, 33.0 ],
-                                                    "text": "3. saw~ and rect~ play the note. The kit crossfades them: 0 is all saw, 1 is all square.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "text": "3. saw~ and rect~ play the note. The kit crossfades them: 0 is all saw, 1 is all square."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-58",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 1012.0, 230.0, 290.0, 47.0 ],
-                                                    "text": "4. Kit settings: wave (0 saw, 1 square), filter resonance, filter sweep time in ms, filter sweep depth.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "text": "4. Kit settings: wave (0 saw, 1 square), filter resonance, filter sweep time in ms, filter sweep depth."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-59",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1012.0, 285.0, 290.0, 60.0 ],
-                                                    "text": "5. Filter sweep: each note fires a quick envelope. Squared, times the depth, plus 2, times the note frequency: the cutoff starts high and falls to twice the note frequency.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "patching_rect": [ 1012.0, 285.0, 291.0, 60.0 ],
+                                                    "text": "5. Filter sweep: each note fires a quick envelope. Squared, times the depth, plus 2, times the note frequency: the cutoff starts high and falls to twice the note frequency."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-60",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1012.0, 353.0, 290.0, 33.0 ],
-                                                    "text": "6. lores~ is a low-pass filter: cutoff in the middle inlet, resonance in the right inlet.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "patching_rect": [ 1012.0, 353.0, 293.0, 33.0 ],
+                                                    "text": "6. lores~ is a low-pass filter: cutoff in the middle inlet, resonance in the right inlet."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-61",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1012.0, 394.0, 290.0, 47.0 ],
-                                                    "text": "7. Note length: line~ opens in 3 ms, holds for 80% of one step (the expr at the top) and closes in 8 ms.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "patching_rect": [ 1012.0, 394.0, 280.0, 47.0 ],
+                                                    "text": "7. Note length: line~ opens in 3 ms, holds for 80% of one step (the expr at the top) and closes in 8 ms."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
-                                                    "id": "obj-62",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 1012.0, 449.0, 290.0, 33.0 ],
-                                                    "text": "8. Filtered wave times the note envelope. clip~ keeps it between -1 and 1.",
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "id": "obj-62",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 1012.0, 449.0, 290.0, 33.0 ],
+                                                    "text": "8. Filtered wave times the note envelope. clip~ keeps it between -1 and 1."
                                                 }
                                             }
                                         ],
@@ -7694,131 +7660,122 @@
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-40",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 544.0, 84.0, 20.0, 20.0 ],
                                                     "text": "1",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-41",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 234.0, 232.0, 20.0, 20.0 ],
                                                     "text": "2",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-42",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 494.0, 331.0, 20.0, 20.0 ],
                                                     "text": "3",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontface": 1,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-43",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 745.0, 331.0, 20.0, 20.0 ],
                                                     "text": "4",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "fontface": 1,
                                                     "textcolor": [ 1.0, 0.71, 0.2, 1.0 ]
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-44",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 765.0, 20.0, 290.0, 47.0 ],
-                                                    "text": "MIX: sets each voice's level and left or right position, adds the glitch kit's crunch and applies the master volume.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 3
+                                                    "text": "MIX: sets each voice's level and left or right position, adds the glitch kit's crunch and applies the master volume."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-45",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 765.0, 79.0, 290.0, 60.0 ],
-                                                    "text": "1. Each voice has two *~: its level in the left and in the right channel. Equal numbers sit in the centre. The hat leans right and the clap leans left.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "text": "1. Each voice has two *~: its level in the left and in the right channel. Equal numbers sit in the centre. The hat leans right and the clap leans left."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-46",
+                                                    "linecount": 4,
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 765.0, 147.0, 290.0, 60.0 ],
-                                                    "text": "2. Glitch kit: degrade~ 0.25 6 plays the drums at a quarter of the sample rate with 6 bits, a crunchy lo-fi sound. The kit number crossfades between the clean and the degraded drums.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "linecount": 4
+                                                    "text": "2. Glitch kit: degrade~ 0.25 6 plays the drums at a quarter of the sample rate with 6 bits, a crunchy lo-fi sound. The kit number crossfades between the clean and the degraded drums."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
                                                     "id": "obj-47",
+                                                    "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "outlettype": [],
                                                     "patching_rect": [ 765.0, 215.0, 290.0, 20.0 ],
-                                                    "text": "3. The bass skips degrade~ and joins here.",
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0
+                                                    "text": "3. The bass skips degrade~ and joins here."
                                                 }
                                             },
                                             {
                                                 "box": {
-                                                    "maxclass": "comment",
-                                                    "id": "obj-48",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [ 765.0, 243.0, 290.0, 33.0 ],
-                                                    "text": "4. Master volume: line~ receives 1 when the patch loads and multiplies both channels.",
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
-                                                    "linecount": 2
+                                                    "id": "obj-48",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 765.0, 243.0, 290.0, 33.0 ],
+                                                    "text": "4. Master volume: line~ receives 1 when the patch loads and multiplies both channels."
                                                 }
                                             }
                                         ],
@@ -8258,85 +8215,79 @@
                             },
                             {
                                 "box": {
-                                    "maxclass": "comment",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
                                     "id": "obj-35",
+                                    "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "outlettype": [],
                                     "patching_rect": [ 250.0, 90.0, 790.0, 20.0 ],
-                                    "text": "Every message enters here. print shows it in the Max Console. route sorts it by its first word and passes on the rest.",
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0
+                                    "text": "Every message enters here. print shows it in the Max Console. route sorts it by its first word and passes on the rest."
                                 }
                             },
                             {
                                 "box": {
-                                    "maxclass": "comment",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
                                     "id": "obj-36",
+                                    "linecount": 4,
+                                    "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "outlettype": [],
                                     "patching_rect": [ 1140.0, 16.0, 145.0, 60.0 ],
-                                    "text": "On load: master volume up, then send the defaults (the long message).",
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "linecount": 4
+                                    "text": "On load: master volume up, then send the defaults (the long message)."
                                 }
                             },
                             {
                                 "box": {
-                                    "maxclass": "comment",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
                                     "id": "obj-37",
+                                    "linecount": 8,
+                                    "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "outlettype": [],
-                                    "patching_rect": [ 932.0, 160.0, 185.0, 114.0 ],
-                                    "text": "bang becomes 0: back to the first step. play, step, tempo and swing are kept in range and go to p clock. kit becomes 0, 1 or 2 for every voice and the mix. The five pattern outlets go straight to their voice.",
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "linecount": 8
+                                    "patching_rect": [ 932.0, 160.0, 173.0, 114.0 ],
+                                    "text": "bang becomes 0: back to the first step. play, step, tempo and swing are kept in range and go to p clock. kit becomes 0, 1 or 2 for every voice and the mix. The five pattern outlets go straight to their voice."
                                 }
                             },
                             {
                                 "box": {
-                                    "maxclass": "comment",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
                                     "id": "obj-38",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "outlettype": [],
                                     "patching_rect": [ 106.0, 356.0, 345.0, 33.0 ],
-                                    "text": "p clock outputs each step, 0 to 15. The trigger passes it to the voices first and to the report last.",
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "linecount": 2
+                                    "text": "p clock outputs each step, 0 to 15. The trigger passes it to the voices first and to the report last."
                                 }
                             },
                             {
                                 "box": {
-                                    "maxclass": "comment",
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
                                     "id": "obj-39",
+                                    "linecount": 3,
+                                    "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "outlettype": [],
-                                    "patching_rect": [ 44.0, 455.0, 400.0, 47.0 ],
-                                    "text": "Each drum voice answers 1 (hit) or 0 (rest). pack stores the answers and sends step kick snare hat when the step arrives at its left inlet.",
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "linecount": 3
+                                    "patching_rect": [ 44.0, 455.0, 370.0, 47.0 ],
+                                    "text": "Each drum voice answers 1 (hit) or 0 (rest). pack stores the answers and sends step kick snare hat when the step arrives at its left inlet."
                                 }
                             },
                             {
                                 "box": {
-                                    "maxclass": "comment",
-                                    "id": "obj-40",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "outlettype": [],
-                                    "patching_rect": [ 364.0, 605.0, 560.0, 33.0 ],
-                                    "text": "Each voice looks up its own row at this step and makes its sound. p mix sets the levels and adds everything into a left and a right channel. Double-click any p box to look inside.",
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
-                                    "linecount": 2
+                                    "id": "obj-40",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 364.0, 605.0, 560.0, 33.0 ],
+                                    "text": "Each voice looks up its own row at this step and makes its sound. p mix sets the levels and adds everything into a left and a right channel. Double-click any p box to look inside."
                                 }
                             }
                         ],

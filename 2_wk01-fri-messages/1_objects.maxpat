@@ -32,7 +32,7 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 10.0, 43.0, 1100.0, 33.0 ],
-                    "text": "Lock the patch (Cmd-E), then try each card. Nothing here makes sound. The letter after a name is the hotkey that instantiates that object in an unlocked patch, otherwise double-click anywhere and enter in the name of the object to create it. Select and object and hit CMD-I to open the inspector and view its properties. Control-click any object and select the \"open-*-help\" option to learn more.",
+                    "text": "Lock the patch (Cmd-E), then try each card. Nothing here makes sound. The letter after a name is the hotkey that instantiates that object in an unlocked patch, otherwise double-click anywhere and enter in the name of the object to create it. Select an object and hit CMD-I to open the inspector and view its properties. Control-click any object and select the \"open-*-help\" option to learn more.",
                     "textcolor": [ 0.0, 0.0, 0.0, 1.0 ]
                 }
             },

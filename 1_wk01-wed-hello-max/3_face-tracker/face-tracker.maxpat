@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 0,
+            "revision": 1,
             "architecture": "x64",
             "modernui": 1
         },
@@ -37,10 +37,10 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 18.0, 731.0, 587.0, 53.0 ],
+                    "patching_rect": [ 18.0, 731.0, 589.0, 53.0 ],
                     "presentation": 1,
                     "presentation_linecount": 3,
-                    "presentation_rect": [ 16.0, 731.0, 587.0, 53.0 ],
+                    "presentation_rect": [ 16.0, 731.0, 589.0, 53.0 ],
                     "text": "This patch uses \"presentation mode\" - you don't need to know about this feature in any detail yet, but if you want to dig around this patch you will need to enter \"patching mode\" by clicking on the yellow icon in the bottom border of this window.",
                     "textcolor": [ 0.8, 0.8, 0.82, 1.0 ]
                 }
@@ -289,7 +289,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 1,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -968,7 +968,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 1,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -2323,7 +2323,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 1,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -2897,18 +2897,6 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 15.0, 215.0, 280.0, 47.0 ],
                                     "text": "mouth -> cutoff 200-4000 Hz, pitch -> detune +/-1 semitone, yaw -> constant-power pan, blink L/R -> pings"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-45",
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 770.0, 150.0, 302.0, 20.0 ],
-                                    "text": "pan~ is RNBO-only: cos/sin gains instead"
                                 }
                             }
                         ],
@@ -4390,21 +4378,6 @@
                     "presentation": 1,
                     "presentation_rect": [ 40.0, 584.0, 330.0, 20.0 ],
                     "text": "face plays it: open mouth = note, head height = pitch",
-                    "textcolor": [ 0.8, 0.8, 0.82, 1.0 ]
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "id": "obj-146",
-                    "maxclass": "comment",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "patching_rect": [ 15.0, 1744.0, 360.0, 20.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 344.0, 612.0, 360.0, 20.0 ],
-                    "text": "<- the objects doing the work (Cmd-Opt-E shows their cords)",
                     "textcolor": [ 0.8, 0.8, 0.82, 1.0 ]
                 }
             },

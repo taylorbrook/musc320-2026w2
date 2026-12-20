@@ -4,12 +4,12 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 0,
+            "revision": 1,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 138.0, 1401.0, 796.0 ],
+        "rect": [ 34.0, 138.0, 1153.0, 796.0 ],
         "boxes": [
             {
                 "box": {
@@ -532,7 +532,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 1,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -706,12 +706,12 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 133.0, 254.0, 1660.0, 931.0 ],
+                                        "rect": [ 34.0, 96.0, 1660.0, 931.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -3062,12 +3062,13 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 59.0, 167.0, 1635.0, 722.0 ],
+                                        "visible": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -3188,7 +3189,7 @@
                                                     "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 364.0, 31.0, 212.0, 20.0 ],
+                                                    "patching_rect": [ 268.0, 31.0, 212.0, 20.0 ],
                                                     "text": "bow pressure wanders 0.4-1.0"
                                                 }
                                             },
@@ -3405,7 +3406,7 @@
                                                     "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 270.0, 420.0, 191.0, 20.0 ],
+                                                    "patching_rect": [ 260.0, 421.0, 191.0, 20.0 ],
                                                     "text": "mixing in the dry sine"
                                                 }
                                             },
@@ -3779,7 +3780,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "bang" ],
-                                                    "patching_rect": [ 285.0, 30.0, 72.0, 22.0 ],
+                                                    "patching_rect": [ 113.0, 3.0, 72.0, 22.0 ],
                                                     "text": "loadbang"
                                                 }
                                             },
@@ -4886,7 +4887,7 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-60", 0 ],
-                                                    "midpoints": [ 294.5, 54.0, 270.0, 54.0, 270.0, 15.0, 15.0, 15.0, 15.0, 117.0, 39.5, 117.0 ],
+                                                    "midpoints": [ 122.5, 54.0, 270.0, 54.0, 270.0, 15.0, 15.0, 15.0, 15.0, 117.0, 39.5, 117.0 ],
                                                     "source": [ "obj-59", 0 ]
                                                 }
                                             },
@@ -5148,13 +5149,12 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 95.0, 1459.0, 932.0 ],
-                                        "visible": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -5228,7 +5228,7 @@
                                                     "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 18.0, 110.0, 254.0, 20.0 ],
+                                                    "patching_rect": [ 34.0, 108.0, 254.0, 20.0 ],
                                                     "text": "voice  pitch  material  brightness"
                                                 }
                                             },
@@ -5774,7 +5774,7 @@
                                                     "numinlets": 2,
                                                     "numoutlets": 2,
                                                     "outlettype": [ "jit_matrix", "" ],
-                                                    "patching_rect": [ 975.0, 885.0, 302.0, 35.0 ],
+                                                    "patching_rect": [ 1093.0, 885.0, 302.0, 35.0 ],
                                                     "text": "jit.expr @adapt 0 @type float32 @dim 8 @planecount 3 @cache 0 @expr rgstate.p[0] rgstate.p[1] rgstate.p[2]"
                                                 }
                                             },
@@ -5783,12 +5783,12 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
                                                     "id": "obj-49",
-                                                    "linecount": 2,
+                                                    "linecount": 5,
                                                     "maxclass": "newobj",
                                                     "numinlets": 2,
                                                     "numoutlets": 2,
                                                     "outlettype": [ "jit_matrix", "" ],
-                                                    "patching_rect": [ 345.0, 885.0, 300.0, 35.0 ],
+                                                    "patching_rect": [ 446.0, 885.0, 172.0, 76.0 ],
                                                     "text": "jit.expr @adapt 0 @type float32 @dim 8 @planecount 3 @cache 0 @expr rgstate.p[8]*0.6 rgstate.p[8] \"0.\""
                                                 }
                                             },
@@ -5797,12 +5797,12 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
                                                     "id": "obj-50",
-                                                    "linecount": 11,
+                                                    "linecount": 7,
                                                     "maxclass": "newobj",
                                                     "numinlets": 2,
                                                     "numoutlets": 2,
                                                     "outlettype": [ "jit_matrix", "" ],
-                                                    "patching_rect": [ 660.0, 885.0, 300.0, 156.0 ],
+                                                    "patching_rect": [ 660.0, 885.0, 407.0, 102.0 ],
                                                     "text": "jit.expr @adapt 0 @type float32 @dim 8 @planecount 4 @cache 0 @expr min(0.28+rgse.p[0]*0.9+rgstate.p[3]*0.6\\,1.)*((rgstate.p[6]==0)*0.55+(rgstate.p[6]==1)*0.95+(rgstate.p[6]==2)*1+(rgstate.p[6]==3)*1) min(0.28+rgse.p[0]*0.9+rgstate.p[3]*0.6\\,1.)*((rgstate.p[6]==0)*0.85+(rgstate.p[6]==1)*0.62+(rgstate.p[6]==2)*0.84+(rgstate.p[6]==3)*0.45) min(0.28+rgse.p[0]*0.9+rgstate.p[3]*0.6\\,1.)*((rgstate.p[6]==0)*1+(rgstate.p[6]==1)*0.3+(rgstate.p[6]==2)*0.38+(rgstate.p[6]==3)*0.28) \"1.\""
                                                 }
                                             },
@@ -5839,12 +5839,12 @@
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
                                                     "id": "obj-53",
-                                                    "linecount": 11,
+                                                    "linecount": 7,
                                                     "maxclass": "newobj",
                                                     "numinlets": 2,
                                                     "numoutlets": 2,
                                                     "outlettype": [ "jit_matrix", "" ],
-                                                    "patching_rect": [ 30.0, 885.0, 300.0, 156.0 ],
+                                                    "patching_rect": [ 30.0, 885.0, 406.0, 102.0 ],
                                                     "text": "jit.expr @adapt 0 @type float32 @dim 8 @planecount 4 @cache 0 @expr (0.15+0.85*min(rgse.p[0]\\,1.))*rgstate.p[7]*((rgstate.p[6]==0)*0.55+(rgstate.p[6]==1)*0.95+(rgstate.p[6]==2)*1+(rgstate.p[6]==3)*1) (0.15+0.85*min(rgse.p[0]\\,1.))*rgstate.p[7]*((rgstate.p[6]==0)*0.85+(rgstate.p[6]==1)*0.62+(rgstate.p[6]==2)*0.84+(rgstate.p[6]==3)*0.45) (0.15+0.85*min(rgse.p[0]\\,1.))*rgstate.p[7]*((rgstate.p[6]==0)*1+(rgstate.p[6]==1)*0.3+(rgstate.p[6]==2)*0.38+(rgstate.p[6]==3)*0.28) \"1.\""
                                                 }
                                             },
@@ -6160,18 +6160,6 @@
                                                 "box": {
                                                     "fontname": "Arial",
                                                     "fontsize": 12.0,
-                                                    "id": "obj-78",
-                                                    "maxclass": "comment",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "patching_rect": [ 465.0, 1070.0, 275.0, 20.0 ],
-                                                    "text": "threads fade in and out with sympathy"
-                                                }
-                                            },
-                                            {
-                                                "box": {
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
                                                     "id": "obj-79",
                                                     "maxclass": "newobj",
                                                     "numinlets": 1,
@@ -6240,18 +6228,6 @@
                                                     "outlettype": [ "jit_matrix", "" ],
                                                     "patching_rect": [ 30.0, 1140.0, 170.0, 22.0 ],
                                                     "text": "jit.matrix 3 float32 8"
-                                                }
-                                            },
-                                            {
-                                                "box": {
-                                                    "fontname": "Arial",
-                                                    "fontsize": 12.0,
-                                                    "id": "obj-84",
-                                                    "maxclass": "comment",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "patching_rect": [ 200.0, 1140.0, 180.0, 20.0 ],
-                                                    "text": "private copy for the threads"
                                                 }
                                             }
                                         ],
@@ -6567,14 +6543,14 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-74", 0 ],
-                                                    "midpoints": [ 984.5, 1080.0, 1089.5, 1080.0 ],
+                                                    "midpoints": [ 1102.5, 1080.0, 1089.5, 1080.0 ],
                                                     "source": [ "obj-48", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-75", 0 ],
-                                                    "midpoints": [ 354.5, 1080.0, 462.0, 1080.0, 462.0, 1092.0, 474.5, 1092.0 ],
+                                                    "midpoints": [ 455.5, 1080.0, 462.0, 1080.0, 462.0, 1092.0, 474.5, 1092.0 ],
                                                     "source": [ "obj-49", 0 ]
                                                 }
                                             },
@@ -6665,14 +6641,14 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-48", 0 ],
-                                                    "midpoints": [ 1269.5, 549.0, 1170.0, 549.0, 1170.0, 645.0, 960.0, 645.0, 960.0, 870.0, 984.5, 870.0 ],
+                                                    "midpoints": [ 1269.5, 549.0, 1170.0, 549.0, 1170.0, 645.0, 960.0, 645.0, 960.0, 870.0, 1102.5, 870.0 ],
                                                     "source": [ "obj-58", 0 ]
                                                 }
                                             },
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-49", 0 ],
-                                                    "midpoints": [ 1301.5, 549.0, 1170.0, 549.0, 1170.0, 645.0, 645.0, 645.0, 645.0, 870.0, 354.5, 870.0 ],
+                                                    "midpoints": [ 1301.5, 549.0, 1170.0, 549.0, 1170.0, 645.0, 645.0, 645.0, 645.0, 870.0, 455.5, 870.0 ],
                                                     "source": [ "obj-58", 2 ]
                                                 }
                                             },
