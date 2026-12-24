@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 60.0, 60.0, 1150.0, 822.0 ],
+        "rect": [ 60.0, 60.0, 1150.0, 794.0 ],
         "bglocked": 0,
         "openinpresentation": 0,
         "default_fontsize": 12.0,
@@ -1044,162 +1044,6 @@
                     "fontsize": 12.0,
                     "textcolor": [ 0.05, 0.27, 0.52, 1.0 ]
                 }
-            },
-            {
-                "box": {
-                    "maxclass": "comment",
-                    "id": "obj-79",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "outlettype": [],
-                    "patching_rect": [ 300.0, 577.0, 265.0, 22.0 ],
-                    "text": "10. makenote",
-                    "fontname": "Arial",
-                    "fontsize": 14.0,
-                    "fontface": 1,
-                    "textcolor": [ 0.05, 0.27, 0.52, 1.0 ]
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "comment",
-                    "id": "obj-80",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "outlettype": [],
-                    "patching_rect": [ 300.0, 602.0, 265.0, 90.0 ],
-                    "text": "Click a note. makenote sends it at once with velocity 90, then the same pitch with velocity 0 after 250 ms: its note-off. Type a new length in ms, then click a note again: the length waits in the right inlet for the next note.",
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "textcolor": [ 0.0, 0.0, 0.0, 1.0 ]
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "message",
-                    "id": "obj-81",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 307.0, 702.0, 40.0, 22.0 ],
-                    "text": "60",
-                    "fontname": "Arial",
-                    "fontsize": 12.0
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "message",
-                    "id": "obj-82",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 357.0, 702.0, 40.0, 22.0 ],
-                    "text": "64",
-                    "fontname": "Arial",
-                    "fontsize": 12.0
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "message",
-                    "id": "obj-83",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 407.0, 702.0, 40.0, 22.0 ],
-                    "text": "67",
-                    "fontname": "Arial",
-                    "fontsize": 12.0
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "newobj",
-                    "id": "obj-84",
-                    "numinlets": 3,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "patching_rect": [ 307.0, 732.0, 220.0, 22.0 ],
-                    "text": "makenote 90 250",
-                    "fontname": "Arial",
-                    "fontsize": 12.0
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "number",
-                    "id": "obj-85",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "patching_rect": [ 513.0, 702.0, 50.0, 22.0 ],
-                    "parameter_enable": 0
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "comment",
-                    "id": "obj-86",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "outlettype": [],
-                    "patching_rect": [ 568.0, 703.0, 79.0, 20.0 ],
-                    "text": "length ms",
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "textcolor": [ 0.05, 0.27, 0.52, 1.0 ]
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "number",
-                    "id": "obj-87",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "patching_rect": [ 307.0, 762.0, 50.0, 22.0 ],
-                    "parameter_enable": 0
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "number",
-                    "id": "obj-88",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "patching_rect": [ 513.0, 762.0, 50.0, 22.0 ],
-                    "parameter_enable": 0
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "comment",
-                    "id": "obj-89",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "outlettype": [],
-                    "patching_rect": [ 307.0, 787.0, 51.0, 20.0 ],
-                    "text": "pitch",
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "textcolor": [ 0.05, 0.27, 0.52, 1.0 ]
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "comment",
-                    "id": "obj-90",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "outlettype": [],
-                    "patching_rect": [ 513.0, 787.0, 72.0, 20.0 ],
-                    "text": "velocity",
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "textcolor": [ 0.05, 0.27, 0.52, 1.0 ]
-                }
             }
         ],
         "lines": [
@@ -1425,44 +1269,6 @@
                 "patchline": {
                     "source": [ "obj-74", 1 ],
                     "destination": [ "obj-76", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [ "obj-81", 0 ],
-                    "destination": [ "obj-84", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [ "obj-82", 0 ],
-                    "destination": [ "obj-84", 0 ],
-                    "midpoints": [ 364.0, 728.0, 314.0, 728.0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [ "obj-83", 0 ],
-                    "destination": [ "obj-84", 0 ],
-                    "midpoints": [ 414.0, 728.0, 314.0, 728.0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [ "obj-85", 0 ],
-                    "destination": [ "obj-84", 2 ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [ "obj-84", 0 ],
-                    "destination": [ "obj-87", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [ "obj-84", 1 ],
-                    "destination": [ "obj-88", 0 ]
                 }
             }
         ],
