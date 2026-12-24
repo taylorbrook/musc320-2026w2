@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<!--
+  MUSC 320 / message-order (slug: message-order)
+  Message order in Max, one cord at a time. Four small patches: right to left
+  through a trigger, depth first, a fan-out ordered by box position, and hot and
+  cold inlets. Each cord gets its number as its message is sent, and each note
+  sounds when it reaches p player.
+
+  Built on the vendored Tone.js and tone-shell.js (limiter plus gesture start);
+  classic scripts only, so it runs from the repo folder as well as from GitHub
+  Pages. Audio NEVER starts on load: the first Play or Next step click calls
+  Tone.start() (ToneShell.start).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSC 320: message order</title>
+<link rel="stylesheet" href="../_shared/shell.css">
+<script src="../_shared/vendor/Tone.js"></script>
+<script src="../_shared/tone-shell.js"></script>
+<style>
+  :root { --accent: #9333EA; --hot: #B42318; --cold: #1D4ED8; --patch: #E6E6E6; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .tabs button { font-size: 14px; padding: 8px 12px; background: #FFFFFF; }
+  .tabs button[aria-selected="true"] {
+    background: var(--accent); border-color: var(--accent); color: #FFFFFF; font-weight: 600;
+  }
+  .rule { font-size: 16px; margin: 0 0 12px; min-height: 3em; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; }
+  .patch { background: var(--patch); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .patch svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+  .log { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; }
+  .log h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+  .log ol { list-style: none; margin: 0; padding: 0; flex: 1; }
+  .log li { display: flex; gap: 8px; font-size: 14px; line-height: 1.35; padding: 4px 0; }
+  .log li .n {
+    flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #FFFFFF;
+    font-size: 12px; font-weight: 700; line-height: 20px; text-align: center;
+  }
+  .heard { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 8px; }
+  .heard .notes { min-height: 30px; display: flex; gap: 6px; align-items: center; font-variant-numeric: tabular-nums; }
+  .heard .notes span { background: #1F1F1F; color: #FFFFFF; font-weight: 600; font-size: 14px; border-radius: 6px; padding: 3px 9px; }
+  .extra { min-height: 44px; margin-top: 10px; display: flex; align-items: center; font-size: 14px; color: var(--muted); }
+  .extra button { font-size: 14px; padding: 8px 12px; }
+  .controls-row { margin-top: 14px; }
+  #sound { margin-left: auto; }
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  svg text { font-family: Arial, Helvetica, sans-serif; font-size: 15px; }
+  .cord { stroke: #858585; stroke-width: 3; stroke-linecap: round; }
+  .cord.done { stroke: var(--accent); }
+  .cord.live { stroke: var(--accent); stroke-width: 5; }
+  .body { fill: #212121; }
+  .strip { fill: #767676; }
+  .name { fill: #F0C674; }
+  .arg { fill: #FFFFFF; }
+  .msgbody { fill: #3B3B3B; stroke: #767676; stroke-width: 1.5; }
+  .ring { fill: none; stroke: #B8B8B8; stroke-width: 2.5; }
+  .port { fill: #C9C9C9; }
+  .port.hot { fill: #F28B82; }
+  .port.cold { fill: #8AB4F8; }
+  .halo { fill: none; stroke: var(--accent); stroke-width: 3; opacity: 0; }
+  .node.lit .halo { opacity: 1; }
+  .node.run { cursor: pointer; }
+  .node.drag { cursor: grab; touch-action: none; }
+  .node.drag.held { cursor: grabbing; }
+  .node:focus { outline: none; }
+  .node:focus-visible .halo { opacity: 1; stroke: #1A1A1A; }
+  .badge circle { fill: var(--accent); stroke: #FFFFFF; stroke-width: 2; }
+  .badge text { fill: #FFFFFF; font-size: 13px; font-weight: 700; text-anchor: middle; }
+  .token rect { fill: #FFFFFF; stroke: var(--accent); stroke-width: 2.5; }
+  .token text { fill: #1A1A1A; font-weight: 700; text-anchor: middle; }
+  .tag { font-size: 14px; font-weight: 700; }
+  .tag.hot { fill: var(--hot); }
+  .tag.cold { fill: var(--cold); }
+  .stored { font-size: 14px; fill: #1A1A1A; }
+
+  @media (max-width: 680px) {
+    .stage { grid-template-columns: minmax(0, 1fr); }
+    .rule { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1>Message order</h1>
+  <p class="instructions">
+    Press Play, or click the button at the top of the patch. Next step sends one message at a time.
+    Max gets through all of this almost instantly; here it is slowed down so you can see and hear the order.
+  </p>
+
+  <div class="tabs" role="tablist" aria-label="Rules" id="tabs"></div>
+
+  <div id="panel" role="tabpanel" aria-labelledby="tab-0">
+    <p class="rule" id="rule"></p>
+    <div class="stage">
+      <div class="patch"><svg id="svg" viewBox="0 0 480 372" role="group" aria-describedby="describe"></svg></div>
+      <div class="log">
+        <h2 id="log-title">Messages, in the order they are sent</h2>
+        <ol id="list" aria-labelledby="log-title"></ol>
+        <div class="heard">
+          <h2>Notes heard</h2>
+          <div class="notes" id="heard"></div>
+        </div>
+      </div>
+    </div>
+    <p class="sr" id="describe"></p>
+  </div>
+
+  <div class="row controls-row">
+    <button id="play" class="start" type="button">Play</button>
+    <button id="next" type="button">Next step</button>
+    <button id="all" type="button">Show all</button>
+    <button id="reset" type="button">Reset</button>
+    <button id="sound" type="button" aria-pressed="true">Sound: on</button>
+  </div>
+  <div class="extra" id="extra"></div>
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var NS = "http://www.w3.org/2000/svg";
+  var TRAVEL = 650;       // ms a message takes along its cord
+  var GAP = 350;          // ms of rest before Play sends the next one
+  var SLOTS = [60, 210, 360];   // x of the three boxes in the position view
+  var SLOT_NAMES = ["left", "middle", "right"];
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // ---- the four patches -------------------------------------------------
+  // A cord is [from, outlet, to, inlet]. A step sends one message down a cord.
+  function button(x, y) { return { kind: "button", x: x, y: y, w: 36, h: 36, ins: 1, outs: 1 }; }
+  function obj(text, x, y, w, ins, outs) {
+    return { kind: "obj", text: text, x: x, y: y, w: w, h: 30, ins: ins, outs: outs };
+  }
+  function msg(text, x, y) { return { kind: "msg", text: text, x: x, y: y, w: 58, h: 30, ins: 2, outs: 1 }; }
+
+  // What the views remember between runs, as a patch would.
+  var order = ["m57", "m65", "m60"];   // position view: boxes from left to right
+  var crossed = false;                 // hot and cold view: the trigger's cords
+  var stored = 0;                      // hot and cold view: the cold inlet of +
+
+  var VIEWS = [
+    {
+      tab: "Right to left",
+      rule: "An object with several outlets sends from its right outlet first, then works leftward. trigger (t) has one outlet for each letter after its name.",
+      describe: "A button is connected to t b b b. Its left outlet goes to a message 64, its middle outlet to a message 55 and its right outlet to a message 59. The three messages go to p player.",
+      nodes: function () {
+        return {
+          btn: button(60, 20), t: obj("t b b b", 60, 96, 320, 1, 3),
+          a: msg("64", 60, 184), b: msg("55", 210, 184), c: msg("59", 360, 184),
+          play: obj("p player", 210, 314, 96, 1, 2)
+        };
+      },
+      cords: function () {
+        return { top: ["btn", 0, "t", 0], ta: ["t", 0, "a", 0], tb: ["t", 1, "b", 0], tc: ["t", 2, "c", 0],
+                 ap: ["a", 0, "play", 0], bp: ["b", 0, "play", 0], cp: ["c", 0, "play", 0] };
+      },
+      steps: function () {
+        return [
+          { cord: "top", msg: "bang", text: "The button sends a bang to trigger." },
+          { cord: "tc", msg: "bang", text: "Right outlet: a bang to 59." },
+          { cord: "cp", msg: "59", text: "59 goes to p player.", note: 59 },
+          { cord: "tb", msg: "bang", text: "Middle outlet: a bang to 55." },
+          { cord: "bp", msg: "55", text: "55 goes to p player.", note: 55 },
+          { cord: "ta", msg: "bang", text: "Left outlet: a bang to 64." },
+          { cord: "ap", msg: "64", text: "64 goes to p player.", note: 64 }
+        ];
+      }
+    },
+    {
+      tab: "Depth first",
+      rule: "A message runs all the way down its branch before the next outlet sends. The left branch here is shorter, and it still waits for the right branch to finish.",
+      describe: "A button is connected to t b b. Its right outlet goes to a message 50, then to + 12, then to p player. Its left outlet goes to a message 69, then straight to p player.",
+      nodes: function () {
+        return {
+          btn: button(100, 20), t: obj("t b b", 100, 86, 220, 1, 2),
+          a: msg("69", 100, 162), c: msg("50", 300, 162),
+          plus: obj("+ 12", 300, 238, 64, 2, 1), play: obj("p player", 100, 318, 96, 1, 2)
+        };
+      },
+      cords: function () {
+        return { top: ["btn", 0, "t", 0], ta: ["t", 0, "a", 0], tc: ["t", 1, "c", 0],
+                 cplus: ["c", 0, "plus", 0], plusp: ["plus", 0, "play", 0], ap: ["a", 0, "play", 0] };
+      },
+      steps: function () {
+        return [
+          { cord: "top", msg: "bang", text: "The button sends a bang to trigger." },
+          { cord: "tc", msg: "bang", text: "Right outlet: a bang to 50." },
+          { cord: "cplus", msg: "50", text: "50 goes down to + 12." },
+          { cord: "plusp", msg: "62", text: "+ 12 sends 62 to p player. The right branch is done.", note: 62 },
+          { cord: "ta", msg: "bang", text: "Left outlet: a bang to 69." },
+          { cord: "ap", msg: "69", text: "69 goes to p player.", note: 69 }
+        ];
+      }
+    },
+    {
+      tab: "Box position",
+      rule: "There is no trigger here: one outlet goes to three boxes. The box furthest to the right receives first, so moving a box changes the order.",
+      describe: "A button is connected straight to three message boxes, 57, 65 and 60, with no trigger. The three messages go to p player. The boxes can be moved.",
+      nodes: function () {
+        var n = { btn: button(210, 20), play: obj("p player", 210, 314, 96, 1, 2) };
+        order.forEach(function (id, i) {
+          n[id] = msg(id.slice(1), SLOTS[i], 168);
+          n[id].drag = true;
+        });
+        return n;
+      },
+      cords: function () {
+        var c = {};
+        order.forEach(function (id) {
+          c["b" + id] = ["btn", 0, id, 0];
+          c[id + "p"] = [id, 0, "play", 0];
+        });
+        return c;
+      },
+      steps: function () {
+        var out = [];
+        [2, 1, 0].forEach(function (slot) {
+          var id = order[slot], n = id.slice(1);
+          out.push({ cord: "b" + id, msg: "bang",
+                     text: "The " + SLOT_NAMES[slot] + " box, " + n + ", receives " + ["last", "second", "first"][slot] + "." });
+          out.push({ cord: id + "p", msg: n, text: n + " goes to p player.", note: Number(n) });
+        });
+        return out;
+      }
+    },
+    {
+      tab: "Hot and cold inlets",
+      describe: function () {
+        return "A button is connected to t b b. " + (crossed
+          ? "Its right outlet goes to a message 55 and its left outlet to a message 7, so the cords cross. "
+          : "Its right outlet goes to a message 7 and its left outlet to a message 55. ") +
+          "55 goes to the left, hot inlet of + 0 and 7 to its right, cold inlet. The sum goes to p player.";
+      },
+      rule: function () {
+        return crossed
+          ? "With the cords crossed, 55 reaches the hot inlet before 7 is stored, so + adds the old number, 0. Play it twice and the second run adds the 7 left over from the first."
+          : "The right inlet of + is cold: it only stores its number. The left inlet is hot: + adds and sends at once. trigger fills the cold inlet first.";
+      },
+      nodes: function () {
+        return {
+          btn: button(100, 14), t: obj("t b b", 100, 78, 200, 1, 2),
+          a: msg("55", 100, 158), c: msg("7", 280, 158),
+          plus: obj("+ 0", 100, 240, 200, 2, 1), play: obj("p player", 100, 322, 96, 1, 2)
+        };
+      },
+      cords: function () {
+        return { top: ["btn", 0, "t", 0], tl: ["t", 0, crossed ? "c" : "a", 0], tr: ["t", 1, crossed ? "a" : "c", 0],
+                 aplus: ["a", 0, "plus", 0], cplus: ["c", 0, "plus", 1], plusp: ["plus", 0, "play", 0] };
+      },
+      steps: function () {
+        var sum = 55 + (crossed ? stored : 7);
+        var first = { cord: "top", msg: "bang", text: "The button sends a bang to trigger." };
+        var hot = [
+          { cord: crossed ? "tr" : "tl", msg: "bang", text: (crossed ? "Right" : "Left") + " outlet: a bang to 55." },
+          { cord: "aplus", msg: "55", text: "55 reaches the hot inlet: 55 + " + (sum - 55) + "." },
+          { cord: "plusp", msg: String(sum), text: "+ sends " + sum + " to p player.", note: sum }
+        ];
+        var cold = [
+          { cord: crossed ? "tl" : "tr", msg: "bang", text: (crossed ? "Left" : "Right") + " outlet: a bang to 7." },
+          { cord: "cplus", msg: "7", store: 7,
+            text: crossed ? "7 reaches the cold inlet and is stored, too late for this sum."
+                          : "7 reaches the cold inlet and is stored. + sends nothing yet." }
+        ];
+        return [first].concat(crossed ? hot.concat(cold) : cold.concat(hot));
+      }
+    }
+  ];
+
+  // ---- page state -------------------------------------------------------
+  var view = 0, nodes = {}, cords = {}, steps = [], pos = 0;
+  var els = { nodes: {}, cords: {}, badges: null, token: null, stored: null };
+  var timer = null, travelling = null, playing = false;
+  var soundOn = true, synth = null, starting = null;
+
+  function $(id) { return document.getElementById(id); }
+  function val(v) { return typeof v === "function" ? v() : v; }
+  function el(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  // Ports sit where Max puts them: the first at the left edge, the last at the right.
+  function portX(n, i, count) { return count < 2 ? 10 : 10 + i * (n.w - 20) / (count - 1); }
+  function ends(c) {
+    var a = nodes[c[0]], b = nodes[c[2]];
+    return { x1: a.x + portX(a, c[1], a.outs), y1: a.y + a.h, x2: b.x + portX(b, c[3], b.ins), y2: b.y };
+  }
+
+  // ---- drawing ----------------------------------------------------------
+  function drawNode(id, n, layer) {
+    var g = el("g", { "class": "node", "data-id": id }, layer);
+    var i;
+    el("rect", { "class": "halo", x: -4, y: -4, width: n.w + 8, height: n.h + 8, rx: 7 }, g);
+    if (n.kind === "button") {
+      el("rect", { "class": "body", width: n.w, height: n.h, rx: 3 }, g);
+      el("circle", { "class": "ring", cx: n.w / 2, cy: n.h / 2, r: 11 }, g);
+      g.classList.add("run");
+      g.setAttribute("role", "button");
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("aria-label", "button: play the patch");
+      g.addEventListener("click", play);
+      g.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); }
+      });
+    } else if (n.kind === "msg") {
+      el("rect", { "class": "msgbody", width: n.w, height: n.h, rx: 7 }, g);
+      el("text", { "class": "arg", x: 10, y: 20 }, g, n.text);
+    } else {
+      el("rect", { "class": "body", width: n.w, height: n.h }, g);
+      el("rect", { "class": "strip", width: n.w, height: 4 }, g);
+      el("rect", { "class": "strip", y: n.h - 4, width: n.w, height: 4 }, g);
+      var words = n.text.split(" ");
+      var t = el("text", { x: 8, y: 20 }, g);
+      el("tspan", { "class": "name" }, t, words[0]);
+      el("tspan", { "class": "arg" }, t, " " + words.slice(1).join(" "));
+    }
+    for (i = 0; i < n.ins; i++) {
+      el("path", { "class": "port" + (view === 3 && id === "plus" ? (i ? " cold" : " hot") : ""),
+                   d: "M" + (portX(n, i, n.ins) - 5) + " 0a5 5 0 0 0 10 0z" }, g);
+    }
+    for (i = 0; i < n.outs; i++) {
+      el("path", { "class": "port", d: "M" + (portX(n, i, n.outs) - 5) + " " + n.h + "a5 5 0 0 1 10 0z" }, g);
+    }
+    if (n.drag) makeMovable(g, id);
+    els.nodes[id] = g;
+  }
+
+  function place() {   // move everything to where its node is now
+    Object.keys(nodes).forEach(function (id) {
+      els.nodes[id].setAttribute("transform", "translate(" + nodes[id].x + " " + nodes[id].y + ")");
+    });
+    Object.keys(cords).forEach(function (id) {
+      var p = ends(cords[id]);
+      Object.keys(p).forEach(function (k) { els.cords[id].setAttribute(k, p[k]); });
+    });
+  }
+
+  function build() {
+    var svg = $("svg"), v = VIEWS[view];
+    halt();
+    svg.textContent = "";
+    els.nodes = {}; els.cords = {}; els.stored = null;
+    nodes = v.nodes(); cords = v.cords();
+    var cordLayer = el("g", {}, svg), nodeLayer = el("g", {}, svg);
+    Object.keys(cords).forEach(function (id) { els.cords[id] = el("line", { "class": "cord" }, cordLayer); });
+    Object.keys(nodes).forEach(function (id) { drawNode(id, nodes[id], nodeLayer); });
+    if (view === 3) {
+      el("text", { "class": "tag hot", x: 102, y: 234, "text-anchor": "end" }, svg, "hot");
+      el("text", { "class": "tag cold", x: 298, y: 234 }, svg, "cold");
+      els.stored = el("text", { "class": "stored", x: 312, y: 260 }, svg);
+    }
+    els.badges = el("g", {}, svg);
+    els.token = el("g", { "class": "token", visibility: "hidden", "aria-hidden": "true" }, svg);
+    place();
+    $("rule").textContent = val(v.rule);
+    $("describe").textContent = val(v.describe);
+    svg.setAttribute("aria-label", "Patch: " + v.tab);
+    drawExtra();
+    rewind();
+  }
+
+  function drawExtra() {
+    var box = $("extra");
+    if (view === 2) {
+      box.textContent = "Drag a message box to a new place, then play it again. On the keyboard, select a box and press the left or right arrow.";
+    } else if (view === 3) {
+      if (!$("cross")) {
+        box.textContent = "";
+        var b = document.createElement("button");
+        b.type = "button"; b.id = "cross";
+        b.addEventListener("click", function () { crossed = !crossed; stored = 0; build(); });
+        box.appendChild(b);
+      }
+      $("cross").textContent = crossed ? "Uncross the trigger's cords" : "Cross the trigger's cords";
+    } else {
+      box.textContent = "";
+    }
+  }
+
+  function showStored() { if (els.stored) els.stored.textContent = "stores " + stored; }
+
+  // ---- running ----------------------------------------------------------
+  function halt() {
+    window.clearTimeout(timer);
+    timer = null; playing = false; travelling = null;
+    if (els.token) els.token.setAttribute("visibility", "hidden");
+    $("play").textContent = "Play";
+  }
+
+  function rewind() {   // a new run; what + stores is left alone, as in Max
+    halt();
+    pos = 0;
+    steps = VIEWS[view].steps();
+    els.badges.textContent = "";
+    $("list").textContent = "";
+    $("heard").textContent = "";
+    Object.keys(els.cords).forEach(function (id) { els.cords[id].setAttribute("class", "cord"); });
+    light(null);
+    showStored();
+  }
+
+  function light(id) {
+    Object.keys(els.nodes).forEach(function (k) { els.nodes[k].classList.toggle("lit", k === id); });
+  }
+
+  function send(quiet) {   // start step pos along its cord
+    var s = steps[pos], p = ends(cords[s.cord]), n = pos + 1;
+    travelling = s;
+    pos = n;
+    els.cords[s.cord].setAttribute("class", "cord live");
+    var at = view === 3 && crossed && cords[s.cord][0] === "t" ? 0.22 : 0.5;   // clear of the crossing
+    var badge = el("g", { "class": "badge", transform:
+      "translate(" + (p.x1 + at * (p.x2 - p.x1)) + " " + (p.y1 + at * (p.y2 - p.y1)) + ")" }, els.badges);
+    el("circle", { r: 11 }, badge);
+    el("text", { y: 4.5 }, badge, String(n));
+    var li = document.createElement("li"), num = document.createElement("span"), txt = document.createElement("span");
+    num.className = "n"; num.textContent = String(n);
+    txt.textContent = s.text;
+    li.appendChild(num); li.appendChild(txt);
+    $("list").appendChild(li);
+    if (quiet) return;
+    light(cords[s.cord][0]);
+    $("live").textContent = n + ". " + s.text;
+    var tok = els.token, w = s.msg === "bang" ? 48 : 34;
+    tok.textContent = "";
+    el("rect", { x: -w / 2, y: -12, width: w, height: 24, rx: 12 }, tok);
+    el("text", { y: 5 }, tok, s.msg);
+    tok.setAttribute("transform", "translate(" + p.x2 + " " + p.y2 + ")");
+    tok.setAttribute("visibility", "visible");
+    if (!still.matches && tok.animate) {
+      tok.animate([{ transform: "translate(" + p.x1 + "px," + p.y1 + "px)" },
+                   { transform: "translate(" + p.x2 + "px," + p.y2 + "px)" }],
+                  { duration: TRAVEL, easing: "ease-in-out" });
+    }
+  }
+
+  function arrive(quiet) {   // the message reaches its inlet
+    var s = travelling;
+    if (!s) return;
+    travelling = null;
+    els.token.setAttribute("visibility", "hidden");
+    els.cords[s.cord].setAttribute("class", "cord done");
+    if (s.store !== undefined) { stored = s.store; showStored(); }
+    if (s.note !== undefined) {
+      var chip = document.createElement("span");
+      chip.textContent = String(s.note);
+      $("heard").appendChild(chip);
+      if (!quiet) sound(s.note);
+    }
+    if (!quiet) light(cords[s.cord][2]);
+  }
+
+  // Plain timers: browsers may delay them in an off-screen iframe but never drop them.
+  function step(then) {
+    send(false);
+    timer = window.setTimeout(function () { arrive(false); if (then) then(); }, TRAVEL);
+  }
+
+  function play() {
+    if (playing) { window.clearTimeout(timer); arrive(false); halt(); return; }   // Pause
+    window.clearTimeout(timer);
+    arrive(false);
+    if (pos >= steps.length) rewind();
+    playing = true;
+    $("play").textContent = "Pause";
+    wake(function go() {
+      if (!playing) return;
+      step(function () {
+        if (pos >= steps.length) { halt(); return; }
+        timer = window.setTimeout(go, GAP);
+      });
+    });
+  }
+
+  function next() {
+    window.clearTimeout(timer);
+    arrive(false);
+    halt();
+    if (pos >= steps.length) rewind();
+    wake();
+    step();
+  }
+
+  function showAll() {
+    window.clearTimeout(timer);
+    arrive(true);
+    halt();
+    while (pos < steps.length) { send(true); arrive(true); }
+    light(null);
+    $("live").textContent = steps.map(function (s, i) { return (i + 1) + ". " + s.text; }).join(" ");
+  }
+
+  // ---- sound ------------------------------------------------------------
+  function wake(then) {   // called from inside a click, which is what unlocks audio
+    var go = then || function () {};
+    if (!soundOn || synth) { go(); return; }
+    if (!starting) {
+      starting = ToneShell.start(function () {
+        ToneShell.connect();   // a stereo page: no options
+        synth = new Tone.PolySynth(Tone.FMSynth, {
+          harmonicity: 2, modulationIndex: 1.6,
+          envelope: { attack: 0.008, decay: 0.5, sustain: 0.15, release: 0.9 },
+          modulationEnvelope: { attack: 0.005, decay: 0.3, sustain: 0.1, release: 0.6 },
+          volume: -14
+        }).toDestination();
+      }).catch(function () { starting = null; });   // no audio device: the diagram still runs
+    }
+    go();
+  }
+
+  function sound(note) {
+    if (!soundOn || !synth) return;
+    synth.triggerAttackRelease(Tone.Frequency(note, "midi").toFrequency(), 0.35);
+  }
+
+  // ---- the movable boxes ------------------------------------------------
+  function describeSlot(id) {
+    var g = els.nodes[id] || null, i = order.indexOf(id);
+    if (!g) return;
+    g.setAttribute("aria-valuenow", String(i + 1));
+    g.setAttribute("aria-valuetext", SLOT_NAMES[i]);
+  }
+
+  function moveTo(id, slot, heldId) {   // the box in that slot takes the place left empty
+    var from = order.indexOf(id);
+    if (slot < 0 || slot > 2 || slot === from) return;
+    order.splice(from, 1);
+    order.splice(slot, 0, id);
+    order.forEach(function (o, i) {
+      if (o !== heldId) nodes[o].x = SLOTS[i];
+      describeSlot(o);
+    });
+    rewind();
+    place();
+  }
+
+  function makeMovable(g, id) {
+    var grab = null;
+    g.classList.add("drag");
+    g.setAttribute("role", "slider");
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("aria-label", "message " + id.slice(1) + ", position");
+    g.setAttribute("aria-valuemin", "1");
+    g.setAttribute("aria-valuemax", "3");
+    g.setAttribute("aria-valuenow", String(order.indexOf(id) + 1));
+    g.setAttribute("aria-valuetext", SLOT_NAMES[order.indexOf(id)]);
+
+    function svgX(e) {
+      var m = $("svg").getScreenCTM();
+      return (e.clientX - m.e) / m.a;
+    }
+    g.addEventListener("pointerdown", function (e) {
+      grab = svgX(e) - nodes[id].x;
+      g.setPointerCapture(e.pointerId);
+      g.classList.add("held");
+      rewind();
+    });
+    g.addEventListener("pointermove", function (e) {
+      if (grab === null) return;
+      nodes[id].x = Math.max(20, Math.min(480 - 20 - nodes[id].w, svgX(e) - grab));
+      var near = 0;
+      SLOTS.forEach(function (x, i) {
+        if (Math.abs(x - nodes[id].x) < Math.abs(SLOTS[near] - nodes[id].x)) near = i;
+      });
+      moveTo(id, near, id);
+      place();
+    });
+    function drop() {
+      if (grab === null) return;
+      grab = null;
+      g.classList.remove("held");
+      nodes[id].x = SLOTS[order.indexOf(id)];
+      place();
+    }
+    g.addEventListener("pointerup", drop);
+    g.addEventListener("pointercancel", drop);
+    g.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      moveTo(id, order.indexOf(id) + d);
+    });
+  }
+
+  // ---- tabs and controls ------------------------------------------------
+  function select(i, focus) {
+    view = i;
+    stored = 0;
+    VIEWS.forEach(function (_v, k) {
+      var t = $("tab-" + k);
+      t.setAttribute("aria-selected", k === i ? "true" : "false");
+      t.tabIndex = k === i ? 0 : -1;
+      if (k === i && focus) t.focus();
+    });
+    $("panel").setAttribute("aria-labelledby", "tab-" + i);
+    build();
+  }
+
+  VIEWS.forEach(function (v, i) {
+    var t = document.createElement("button");
+    t.type = "button"; t.id = "tab-" + i;
+    t.setAttribute("role", "tab");
+    t.setAttribute("aria-controls", "panel");
+    t.textContent = (i + 1) + ". " + v.tab;
+    t.addEventListener("click", function () { select(i); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowLeft" ? 3 : e.key === "ArrowRight" ? 1 : 0;
+      if (d) { e.preventDefault(); select((i + d) % 4, true); }
+    });
+    $("tabs").appendChild(t);
+  });
+
+  $("play").addEventListener("click", play);
+  $("next").addEventListener("click", next);
+  $("all").addEventListener("click", showAll);
+  $("reset").addEventListener("click", function () { stored = 0; rewind(); });
+  $("sound").addEventListener("click", function () {
+    soundOn = !soundOn;
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    this.textContent = soundOn ? "Sound: on" : "Sound: off";
+  });
+
+  select(0);
+
+  // Read by the tests.
+  window.messageOrder = {
+    heard: function () {
+      return Array.prototype.map.call($("heard").children, function (c) { return Number(c.textContent); });
+    },
+    stored: function () { return stored; },
+    playing: function () { return playing || !!travelling; }
+  };
+})();
+</script>
+</body>
+</html>
