@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 134.0, 60.0, 1250.0, 1010.0 ],
+        "rect": [ 134.0, 60.0, 1250.0, 1046.0 ],
         "bglocked": 0,
         "openinpresentation": 0,
         "default_fontsize": 12.0,
@@ -45,7 +45,7 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "outlettype": [],
-                    "patching_rect": [ 205.0, 905.0, 1040.0, 95.0 ],
+                    "patching_rect": [ 205.0, 905.0, 1040.0, 131.0 ],
                     "parameter_enable": 0,
                     "background": 1,
                     "ignoreclick": 1,
@@ -2569,7 +2569,7 @@
                     "numinlets": 1,
                     "numoutlets": 4,
                     "outlettype": [ "", "", "", "" ],
-                    "patching_rect": [ 987.0, 790.0, 68.0, 22.0 ],
+                    "patching_rect": [ 987.0, 784.0, 68.0, 22.0 ],
                     "text": "dspstate~",
                     "fontname": "Arial",
                     "fontsize": 12.0
@@ -2582,7 +2582,7 @@
                     "numinlets": 2,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 987.0, 816.0, 45.0, 22.0 ],
+                    "patching_rect": [ 987.0, 810.0, 45.0, 22.0 ],
                     "text": "sel 1",
                     "fontname": "Arial",
                     "fontsize": 12.0
@@ -2595,21 +2595,8 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 987.0, 842.0, 60.0, 22.0 ],
+                    "patching_rect": [ 987.0, 862.0, 60.0, 22.0 ],
                     "text": "t b b",
-                    "fontname": "Arial",
-                    "fontsize": 12.0
-                }
-            },
-            {
-                "box": {
-                    "maxclass": "message",
-                    "id": "obj-114",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 1028.0, 866.0, 42.0, 22.0 ],
-                    "text": "reset",
                     "fontname": "Arial",
                     "fontsize": 12.0
                 }
@@ -2621,12 +2608,12 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "outlettype": [],
-                    "patching_rect": [ 1075.0, 790.0, 165.0, 61.0 ],
-                    "text": "When audio comes on, reset lets go of every note and the slider sends its value again.",
+                    "patching_rect": [ 1098.0, 783.0, 144.0, 103.0 ],
+                    "text": "When audio goes off, reset lets go of every note. A moment after it comes on, the message in card 12 sets up Drift and the slider sends its value again.",
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "textcolor": [ 0.0, 0.0, 0.0, 1.0 ],
-                    "linecount": 4
+                    "linecount": 7
                 }
             },
             {
@@ -2636,12 +2623,12 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "outlettype": [],
-                    "patching_rect": [ 235.0, 910.0, 1005.0, 33.0 ],
-                    "text": "12. abl.device.drift~ is Drift, a synth from Ableton Live that comes with Max. The words after each @ are its settings. A plug-in can take its place: load one in vst~ and connect midiformat's right outlet to it.",
+                    "patching_rect": [ 235.0, 910.0, 610.0, 61.0 ],
+                    "text": "12. abl.device.drift~ is Drift, a synth from Ableton Live that comes with Max. The words after each @ are its settings. The message holds the settings Drift takes only while audio is on: filtermodsrc2 5 lets the mod wheel open the filter. A plug-in can take its place: load one in vst~ and connect midiformat's right outlet to it.",
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "textcolor": [ 0.0, 0.0, 0.0, 1.0 ],
-                    "linecount": 2
+                    "linecount": 4
                 }
             },
             {
@@ -2651,11 +2638,50 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "signal", "signal" ],
-                    "patching_rect": [ 212.0, 948.0, 1026.0, 36.0 ],
-                    "text": "abl.device.drift~ @voices 1 @gain -6. @velocityvolume 0.8 @osc1type 0 @osc1gain -6. @osc2type 0 @osc2octave 0 @osc2gain -6. @osc2detune 0.1 @lpfreq 400. @lpres 0.2 @filtermodsrc1 0 @filtermod1amount 0.25 @filtermodsrc2 5 @filtermod2amount 0.4 @env1attack 0.002 @env1decay 0.22 @env1sustain 0.2 @env1release 0.14 @modamt1 0.",
+                    "patching_rect": [ 212.0, 984.0, 1026.0, 36.0 ],
+                    "text": "abl.device.drift~ @gain -2. @velocityvolume 0.8 @osc1gain -6. @osc2gain -6. @osc2detune 0.1 @lpfreq 400. @lpres 0.2 @filtermod1amount 0.25 @filtermod2amount 0.4 @env1attack 0.002 @env1decay 0.22 @env1sustain 0.2 @env1release 0.14",
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "linecount": 2
+                }
+            },
+            {
+                "box": {
+                    "maxclass": "newobj",
+                    "id": "obj-119",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 987.0, 836.0, 64.0, 22.0 ],
+                    "text": "delay 200",
+                    "fontname": "Arial",
+                    "fontsize": 12.0
+                }
+            },
+            {
+                "box": {
+                    "maxclass": "message",
+                    "id": "obj-120",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 1053.0, 836.0, 42.0, 22.0 ],
+                    "text": "reset",
+                    "fontname": "Arial",
+                    "fontsize": 12.0
+                }
+            },
+            {
+                "box": {
+                    "maxclass": "message",
+                    "id": "obj-121",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 860.0, 912.0, 380.0, 22.0 ],
+                    "text": "reset, osc2type 0, osc2octave 0, filtermodsrc1 0, filtermodsrc2 5",
+                    "fontname": "Arial",
+                    "fontsize": 12.0
                 }
             }
         ],
@@ -3121,20 +3147,34 @@
             {
                 "patchline": {
                     "source": [ "obj-112", 0 ],
-                    "destination": [ "obj-113", 0 ]
+                    "destination": [ "obj-119", 0 ]
                 }
             },
             {
                 "patchline": {
-                    "source": [ "obj-113", 1 ],
-                    "destination": [ "obj-114", 0 ]
+                    "source": [ "obj-119", 0 ],
+                    "destination": [ "obj-113", 0 ]
                 }
             },
             {
                 "patchline": {
                     "source": [ "obj-113", 0 ],
                     "destination": [ "obj-105", 0 ],
-                    "midpoints": [ 996.5, 869.0, 982.0, 869.0, 982.0, 773.0, 661.5, 773.0 ]
+                    "midpoints": [ 996.5, 888.0, 982.0, 888.0, 982.0, 773.0, 661.5, 773.0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-112", 1 ],
+                    "destination": [ "obj-120", 0 ],
+                    "midpoints": [ 1022.5, 834.0, 1062.5, 834.0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-113", 1 ],
+                    "destination": [ "obj-121", 0 ],
+                    "midpoints": [ 1037.5, 897.0, 869.5, 897.0 ]
                 }
             },
             {
@@ -3146,23 +3186,30 @@
             },
             {
                 "patchline": {
-                    "source": [ "obj-114", 0 ],
+                    "source": [ "obj-121", 0 ],
                     "destination": [ "obj-118", 0 ],
-                    "midpoints": [ 1037.5, 899.0, 221.5, 899.0 ]
+                    "midpoints": [ 869.5, 977.0, 221.5, 977.0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-120", 0 ],
+                    "destination": [ "obj-118", 0 ],
+                    "midpoints": [ 1062.5, 901.0, 221.5, 901.0 ]
                 }
             },
             {
                 "patchline": {
                     "source": [ "obj-118", 1 ],
                     "destination": [ "obj-5", 1 ],
-                    "midpoints": [ 1228.5, 993.0, 195.5, 993.0, 195.5, 151.0, 58.5, 151.0 ]
+                    "midpoints": [ 1228.5, 1029.0, 195.5, 1029.0, 195.5, 151.0, 58.5, 151.0 ]
                 }
             },
             {
                 "patchline": {
                     "source": [ "obj-118", 0 ],
                     "destination": [ "obj-5", 0 ],
-                    "midpoints": [ 221.5, 989.0, 199.5, 989.0, 199.5, 146.0, 27.5, 146.0 ]
+                    "midpoints": [ 221.5, 1025.0, 199.5, 1025.0, 199.5, 146.0, 27.5, 146.0 ]
                 }
             }
         ],
